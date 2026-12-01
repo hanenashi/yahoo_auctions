@@ -6,12 +6,53 @@ import path from 'node:path';
 import http from 'node:http';
 import { blankPlan, publicPayload } from '../api/model.js';
 import { createServer } from '../api/server.js';
-import { CLIPBOARD_BUDGET, MAX_IMPORT_BYTES, textSize, parseReply, previewReply, makeBrief, replyTemplate } from '../extension/lib/chatgpt.js';
+import { CLIPBOARD_BUDGET, MAX_IMPORT_BYTES, textSize, parseReply, previewReply, makeBrief, replyTemplate, portableReply, portableBrief, portableTemplate } from '../extension/lib/chatgpt.js';
 
 const record = () => ({ id: 'camera-kit', version: 3, hash: 'fixture-hash', reference_only: false, reviewed: true,
   plan: { ...blankPlan(), title: 'Camera', description_ja: 'ほこりあり', description_en: 'Dust present', condition_label: '傷や汚れあり', opening_price_jpy: 1000,
     shipping: { payer: 'seller', method: 'Owner choice', origin: '北海道', dispatch_days: '3–7 days' }, closing: { date: '2026-12-04', time: '20:00' },
     photos: ['assets/photos/camera-kit/one.jpg', 'assets/photos/camera-kit/two.jpg'] } });
+
+test('portable replies need no identity or selected photos and retain unknown settings and questions', () => {
+  const reply = portableTemplate(); Object.assign(reply.listing, { title: 'Camera', description_ja: 'チリあり', description_en: 'Dust present', condition_label: '傷や汚れあり', opening_price_jpy: 1000, review_required: ['Confirm operation'] });
+  const imported = portableReply('```json\n' + JSON.stringify(reply) + '\n```');
+  assert.deepEqual(imported.plan.photos, []); assert.equal(imported.reviewed, false);
+  assert.equal(imported.plan.shipping.payer, null); assert.equal(imported.plan.closing.date, null);
+  assert.ok(imported.blockers.includes('Confirm operation'));
+  assert.ok(imported.blockers.includes('Select and review photos'));
+  assert.ok(textSize(portableBrief()).clipboardRecommended);
+  assert.ok(portableBrief().includes('Return JSON'));
+});
+
+test('portable import accepts older replies as new content without reusing identity or photo mappings', () => {
+  const legacy = replyTemplate(record()); legacy.draft_id = 'different-camera'; legacy.draft_revision = 1;
+  const imported = portableReply(JSON.stringify(legacy));
+  assert.deepEqual(imported.plan.photos, []);
+  assert.ok(imported.warnings.some(w => w.includes('will not be reused')));
+  assert.ok(imported.plan.review_required.some(w => w.includes('captions')));
+  for (const mutate of [r => r.publish = true, r => r.listing.photos = ['file.jpg'], r => r.listing.script = 'bad', r => r.listing.opening_price_jpy = -5, r => r.schema_version = 9]) {
+    const candidate = structuredClone(legacy); mutate(candidate); assert.throws(() => portableReply(JSON.stringify(candidate)));
+  }
+});
+
+test('simple import creates separate unreviewed listings and malformed replies create no record', async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'yahoo-simple-import-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(path.join(root, 'listings'));
+  const server = createServer({ root, token: 'fixture-token', port: 17394 });
+  await new Promise(resolve => server.listen(17394, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const headers = { Authorization: 'Bearer fixture-token', 'Content-Type': 'application/json' };
+  const post = text => fetch('http://127.0.0.1:17394/api/imports', { method: 'POST', headers, body: JSON.stringify({ text }) });
+  assert.equal((await post('{')).status, 400);
+  assert.deepEqual(await (await fetch('http://127.0.0.1:17394/api/listings', { headers })).json(), []);
+  const legacy = replyTemplate(record());
+  const first = await post(JSON.stringify(legacy)); assert.equal(first.status, 201);
+  const a = (await first.json()).record; const b = (await (await post(JSON.stringify(legacy))).json()).record;
+  assert.notEqual(a.id, b.id); assert.equal(a.version, 1); assert.equal(a.reviewed, false);
+  assert.deepEqual(a.plan.photos, []); assert.equal(a.plan.title, legacy.listing.title);
+  assert.ok(a.blockers.length);
+});
 test('ChatGPT reply maps reviewed IDs to local paths, shows changes and clears approval', () => {
   const r = record(), original = structuredClone(r), reply = replyTemplate(r);
   reply.listing.title = 'Revised title'; reply.listing.photo_ids.reverse(); reply.listing.shipping.payer = 'buyer';

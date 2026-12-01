@@ -1,10 +1,72 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Listing helper</title><link rel="stylesheet" href="popup.css"></head>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ヤフオク出品アシスタント</title><link rel="stylesheet" href="popup.css"></head>
 <body>
-<h1>Local listing helper</h1><p>Prepare a listing, review its exact contents, then fill the open new-listing form.</p>
+<header><h1>ヤフオク出品アシスタント</h1><label class="language">Language / 言語<select id="uiLanguage" aria-label="Interface language"><option value="en">English</option><option value="ja">日本語</option></select></label></header>
+<p class="intro">ChatGPTと相談して出品文を作り、確認してからヤフオクへ入力します。</p>
+<p id="listingSummary">商品：未選択　写真：未選択（ヤフオクで追加）</p>
 <details id="pairing"><summary>API connection</summary><label>Pairing token <input id="token" type="password" autocomplete="off"></label><button id="connect">Connect</button></details>
+<fieldset id="simpleControls"><legend>1. ChatGPTに相談する</legend>
+<p>相談文をコピーしてChatGPTに貼り付け、商品について相談し、写真を見せます。準備できたら<strong>「JSONを返して」</strong>と伝えてください。</p>
+<button id="simplePrompt" class="primary">相談文をコピーする</button><button id="simpleCopy" hidden disabled>もう一度コピー</button>
+<details id="promptOptions"><summary>相談の設定・確認済み情報</summary>
+<label>相談する言語<select id="conversationLanguage"><option value="ja">日本語</option><option value="en">English</option></select></label>
+<details><summary>確認済みの情報を固定する（任意）</summary>
+<p>自分で確認したことだけ入力してください。空欄は未確認です。AIの変更案は別に表示し、明示的に選ぶまで固定値を使います。</p>
+<label>商品名・型番<input id="factName" maxlength="300"></label>
+<label>確認済みの状態<select id="factCondition"><option value="">未確認</option><option>未使用</option><option>未使用に近い</option><option>目立った傷や汚れなし</option><option>やや傷や汚れあり</option><option>傷や汚れあり</option><option>全体的に状態が悪い</option></select></label>
+<label>確認済みの開始価格（円）<input id="factPrice" type="number" min="1" step="1"></label>
+<label>付属品（1行に1項目。「なし」も入力可）<textarea id="factAccessories" rows="2"></textarea></label>
+<label>傷・不具合・制限事項（1行に1項目）<textarea id="factDefects" rows="3"></textarea></label>
+</details>
+<textarea id="simpleBrief" rows="4" readonly aria-label="ChatGPTへの相談文" hidden></textarea><p id="simpleBriefSize"></p><div id="simpleDownloads"></div>
+</details>
+<h2>2. ChatGPTの回答を取り込む</h2>
+<p>回答を貼り付けて確認します。写真は後でヤフオクに追加できます。</p>
+<label>ChatGPTの回答<textarea id="simpleJson" rows="5" spellcheck="false"></textarea></label>
+<details><summary>長い回答はファイルで取り込む</summary><label>JSONファイル<input id="simpleFile" type="file" accept=".json,application/json"></label></details><p id="simpleSize"></p>
+<button id="simpleValidate">回答を確認する</button><pre id="simplePreview" hidden></pre>
+<fieldset id="factReview" hidden><legend>確認済み情報との比較</legend><p>価格・状態は固定値を優先します。本文の内容は自動判定できません。両言語で、型番・付属品・欠陥・制限事項が正しく残っているか確認してください。</p><div id="factChanges"></div>
+<label class="check"><input id="factsReviewed" type="checkbox"> 日本語・英語の本文と採用する値が、確認済み情報と一致していることを確認しました。</label></fieldset>
+<button id="simpleApply" disabled>この内容で新しく準備する</button>
+<fieldset id="repairPanel" hidden><legend>ChatGPTに形式の修正を頼む</legend><p id="repairReason"></p><p>下の依頼文を同じChatGPTの会話に貼り付け、修正された回答をもう一度取り込んでください。内容を推測して自動修正することはありません。</p>
+<textarea id="repairText" rows="5" readonly aria-label="ChatGPTへの修正依頼"></textarea><p id="repairSize"></p><button id="copyRepair" disabled>修正依頼をコピー</button><div id="repairDownloads"></div></fieldset>
+</fieldset>
+<section id="reviewSection" hidden>
+<h2>3. 出品内容を確認する</h2>
+<fieldset id="editor" disabled><legend>出品内容</legend>
+<label>商品名（65文字以内）<input id="title" maxlength="65"></label>
+<label>日本語の商品説明<textarea id="ja" rows="6"></textarea></label>
+<details id="translation"><summary>英訳を確認・編集する</summary><label>対応する英訳<textarea id="en" rows="6"></textarea></label></details>
+<label>商品の状態<select id="condition"><option value="">未確認・要確認</option><option>未使用</option><option>未使用に近い</option><option>目立った傷や汚れなし</option><option>やや傷や汚れあり</option><option>傷や汚れあり</option><option>全体的に状態が悪い</option></select></label>
+<label>開始価格（円）<input id="price" type="number" min="1" step="1"></label>
+<details><summary>その他の設定・写真パス・全体の確認（詳細）</summary>
+<label>Shipping payer<select id="payer"><option value="">Unknown</option><option value="seller">Seller</option><option value="buyer">Buyer</option></select></label>
+<label>Shipping method<input id="method"></label><label>Origin prefecture<input id="origin"></label><label>Dispatch days<input id="dispatch"></label>
+<label>Closing date (JST)<input id="date" type="date"></label><label>Closing time (JST)<input id="time" type="time"></label>
+<p>Yahoo does not retain closing date and time when reopening a saved draft. Set them again on Yahoo before publication.</p>
+<label>Ordered photo paths (one per line, up to 10)<textarea id="photos" rows="4" placeholder="assets/photos/listing-id/item/photo.jpg"></textarea></label>
+<label>Unresolved claims / review tasks (one per line)<textarea id="reviews" rows="3"></textarea></label>
+<p>Check defects, owner-reported claims, both translations, accessories, all photos, price, shipping and closing settings.</p>
+<label class="check"><input id="reviewed" type="checkbox"> I reviewed this complete local plan for form filling.</label>
+</details>
+<button id="save" class="primary">変更を保存する</button>
+<details><summary>入力欄をクリア</summary><p>未保存の入力欄を空にします。保存済みの内容を再読込すると元に戻せます。写真ファイルや保存履歴は削除しません。</p><button id="clearEditor">入力欄をクリア</button></details></fieldset>
+<h2>ヤフオクへの入力</h2><details><summary>残りの確認事項</summary><div id="blockers"></div></details>
+<p>写真、カテゴリ、送料、終了日時はヤフオクで追加・設定してください。</p>
+<label class="check"><input id="textOnlyTest" type="checkbox" disabled> 商品名・日英の説明・状態・価格を確認しました。写真と残りの設定はヤフオクで追加・確認します。</label>
+<button id="preview" disabled>ヤフオクへの入力内容を確認</button><pre id="changes" hidden></pre>
+<button id="fill" class="primary" disabled>確認した4項目を入力する</button>
+<details><summary>写真のダウンロード・フォームのクリア</summary>
+<button id="photosDownload" disabled>ローカル写真を番号付きで保存（詳細）</button><div id="downloads"></div>
+<p>変更内容を確認してから、開いている新規出品フォームの商品名・HTML説明・状態・価格だけを空にします。写真や他の設定は変更せず、保存・出品も実行しません。</p>
+<button id="previewClear" disabled>クリアする4項目を確認</button><button id="clearForm" disabled>確認した4項目をクリア</button>
+</details></section>
+<p class="safety">自動で出品されることはありません。</p>
+<button id="startFresh" class="quiet">別の商品を準備する</button>
+<details id="advanced"><summary>保存済みの出品・詳細ツール</summary>
+<details id="reference" hidden><summary>参考記録と履歴（編集不可）</summary><pre id="metadata"></pre></details>
 <label>Listing <select id="listing"><option value="">Connect to load records</option></select></label><button id="reload">Reload selected record</button>
-<details><summary>Create a listing</summary><label>New ID <input id="newId" placeholder="pentax-camera-kit" pattern="[a-z0-9-]+"></label><button id="create">Create local record</button></details>
+<details><summary>Create a listing</summary><label>New ID <input id="newId" placeholder="pentax-camera-kit" pattern="[a-z0-9\-]+"></label><button id="create">Create local record</button></details>
 <p id="recordInfo"></p>
 <details id="chatgpt"><summary>ChatGPT brief &amp; JSON import</summary>
 <fieldset id="exchange" disabled><legend>Copy, discuss, import, review</legend>
@@ -20,33 +82,6 @@
 <button id="applyImport" disabled>Load preview into editor</button>
 <p>Loading does not save, approve or fill anything. Review the editor, mark it reviewed and save a local revision before using the Yahoo fill controls.</p>
 </fieldset></details>
-<details id="reference" hidden><summary>Reference metadata and history</summary><pre id="metadata"></pre></details>
-<fieldset id="editor" disabled><legend>Public listing plan</legend>
-<label>Japanese title (65 characters maximum)<input id="title" maxlength="65"></label>
-<label>Japanese public description<textarea id="ja" rows="6"></textarea></label>
-<label>Matching English public description<textarea id="en" rows="6"></textarea></label>
-<label>Condition<select id="condition"><option value="">Unknown / needs review</option><option>未使用</option><option>未使用に近い</option><option>目立った傷や汚れなし</option><option>やや傷や汚れあり</option><option>傷や汚れあり</option><option>全体的に状態が悪い</option></select></label>
-<label>Opening price (JPY)<input id="price" type="number" min="1" step="1"></label>
-<label>Shipping payer<select id="payer"><option value="">Unknown</option><option value="seller">Seller</option><option value="buyer">Buyer</option></select></label>
-<label>Shipping method<input id="method"></label><label>Origin prefecture<input id="origin"></label><label>Dispatch days<input id="dispatch"></label>
-<label>Closing date (JST)<input id="date" type="date"></label><label>Closing time (JST)<input id="time" type="time"></label>
-<p>Yahoo does not retain closing date and time when reopening a saved draft. Set them again on Yahoo before publication.</p>
-<label>Ordered photo paths (one per line, up to 10)<textarea id="photos" rows="4" placeholder="assets/photos/listing-id/item/photo.jpg"></textarea></label>
-<label>Unresolved claims / review tasks (one per line)<textarea id="reviews" rows="3"></textarea></label>
-<p>Check defects, owner-reported claims, both translations, accessories, all photos, price, shipping and closing settings.</p>
-<label class="check"><input id="reviewed" type="checkbox"> I reviewed this complete local plan for form filling.</label>
-<button id="save">Save local revision</button>
-<button id="clearEditor">Clear extension editor</button>
-<p>Clears this editor and imported JSON without saving. Reload selected record restores the saved plan. Photos on disk and revision history are kept.</p></fieldset>
-<h2>Review and fill</h2><div id="blockers"></div>
-<p>Version 1 fills title, HTML description, condition and opening price. Set category, catalog, shipping and closing settings on Yahoo manually. Save the Yahoo draft manually after review.</p>
-<button id="photosDownload" disabled>Download numbered upload photos</button><div id="downloads"></div>
-<button id="preview" disabled>Preview changes on current tab</button><pre id="changes"></pre>
-<button id="fill" disabled>Fill the four previewed fields</button>
-<details><summary>Clear Yahoo fields for a fresh test</summary>
-<p>Preview, then clear only title, HTML description, condition and opening price on the open new-listing form. Photos and other settings stay as they are. Nothing is saved or submitted.</p>
-<button id="previewClear" disabled>Preview clearing Yahoo fields</button>
-<button id="clearForm" disabled>Clear the four previewed Yahoo fields</button>
 </details>
 <p id="status" role="status" aria-live="polite">Start the local API with npm start.</p>
 <script type="module" src="popup.js"></script>

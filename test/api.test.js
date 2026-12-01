@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile, readdir, rm } from 'node:fs/promis
 import os from 'node:os';
 import path from 'node:path';
 import { store } from '../api/store.js';
-import { blankPlan, blockers, publicPayload, validatePlan } from '../api/model.js';
+import { blankPlan, blockers, textFillBlockers, publicPayload, validatePlan } from '../api/model.js';
 import { createServer } from '../api/server.js';
 import http from 'node:http';
 
@@ -33,6 +33,22 @@ test('Windows and Unix description line endings produce identical form payloads'
   const windows = { ...unix, description_ja: 'チリあり\r\nカビあり', description_en: 'Dust\rFungus' };
   assert.deepEqual(publicPayload(windows), publicPayload(unix));
   assert.equal(publicPayload(windows).description_html.includes('\r'), false);
+});
+
+test('text-only test requires every public field while the saved plan remains incomplete and unreviewed', async t => {
+  const root = await temporary(t), records = store(root);
+  await records.create('text-test');
+  const plan = { ...blankPlan(), title: 'Text test', description_ja: 'チリあり', description_en: 'Dust present', condition_label: '傷や汚れあり', opening_price_jpy: 1000, review_required: ['Verify photo captions'] };
+  assert.deepEqual(textFillBlockers(plan), []);
+  assert.ok(blockers(plan).includes('Select and review photos'));
+  assert.ok(blockers(plan).includes('Verify photo captions'));
+  const saved = await records.save('text-test', { version: 0, plan, reviewed: false });
+  assert.equal(saved.reviewed, false);
+  await assert.rejects(records.save('text-test', { version: 1, plan, reviewed: true }), /blockers/);
+  for (const field of ['title', 'description_ja', 'description_en', 'condition_label', 'opening_price_jpy']) {
+    const incomplete = { ...plan, [field]: field === 'opening_price_jpy' || field === 'condition_label' ? null : '   ' };
+    assert.ok(textFillBlockers(incomplete).includes(`Review ${field}`));
+  }
 });
 test('only complete plans can be marked reviewed and edits create a new approval state', async t => {
   const root = await temporary(t), records = store(root);

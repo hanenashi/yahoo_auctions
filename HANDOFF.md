@@ -2,6 +2,38 @@
 
 Prepared 2026-12-01 (Asia/Tokyo).
 
+## Simplified bilingual popup — v0.5.0
+
+The popup now has a persistent English / 日本語 interface selector, initially based on the browser language. UI language changes preserve unsaved editor text, pasted JSON, owner facts, accepted proposals and review state. Condition option labels translate while explicit underlying Japanese values stay unchanged. User listing prose, stored titles, JSON and protocol identifiers are excluded from UI translation. ChatGPT conversation language is separate, defaults to the saved UI language on reopening, and remains under prompt options.
+
+The existing visual style is retained. The primary screen shows two ChatGPT steps, a one-click generate-and-copy prompt action, and a readable import preview. The third review step appears for editable drafts; advanced records, identity-bound import, file transfer, full-plan settings, English translation editor and reset controls use collapsible sections. English translation review is still required by the text-review acknowledgement. No review or stale-preview guards were relaxed. The local fixture serves the new `extension/lib/i18n.js` module. Reload the unpacked extension for the UI update; no API restart is needed for this UI-only change.
+
+All 24 Node tests pass. IAB checks on disposable fixture records verified both UI languages, preference persistence on reload, one-click prompt copying, readable import and editable draft creation, unchanged Japanese condition values when saving from English, unsaved text and review-checkbox preservation, protected proposal choices surviving language changes, and English malformed-answer recovery. Screenshots checked hierarchy, spacing, copy, button visibility and wrapping in the existing popup design. Console checks were clean. Actual Chrome injection and Android/device layouts were not exercised for this UI update; no live Yahoo fields were changed. The temporary fixture server and tabs were closed.
+
+## Japanese conversation, owner facts and repair requests — v0.4.0
+
+The owner approved implementing the three priorities from the mobile concept before Android development. The main desktop popup is now Japanese-first, with Japanese conversation by default and an English option. See `docs/user-guide.ja.md`. The generated self-contained prompt carries optional owner-confirmed model, condition, price, accessory and defect facts; it never sends anything to ChatGPT automatically. No Android app has been built.
+
+`extension/lib/owner-facts.js` validates separate canonical fact snapshots. The simple import path compares AI proposals, holds confirmed condition/price by default, and requires an explicit checkbox for each accepted difference. Owner model/accessory/defect evidence is retained separately; human review of both descriptions against those facts is mandatory when protected facts exist. Code does not establish semantic consistency of prose. Unreviewed AI proposals never become owner-confirmed facts automatically. The API independently enforces the fact-review acknowledgement and allowed conflict choices before creating a record. Canonical facts persist alongside plan revisions. Direct owner edits to previously protected price/condition update those snapshots on explicit save; an advanced bound import is rejected for a record with protected facts so it cannot bypass the normal comparison flow.
+
+Malformed replies show a Japanese explanation and **修正依頼をコピー**, including expected structure, confirmed facts and the original reply when it fits the conservative copy budget. Longer originals are provided as a separate text-file attachment, explicitly requested in the repair prompt; no truncation or guessed repair. Oversized prompts have Markdown downloads. Repairs require manually returning to ChatGPT. The final Japanese publication message is **自動で出品されることはありません**.
+
+Browser fixtures verified Japanese prompt generation, malformed JSON recovery, separate changes for all protected fields, default locked price/condition, explicit acceptance of price only, mandatory prose review, persisted defect/model facts, photos-later text preview and fresh-item reset. Twenty-four Node tests pass, including server enforcement and long repair/file fallback. No live Yahoo form was changed for these features. Restart the loopback API and reload/reopen the unpacked extension after preserving unsaved edits. Existing sections below are historical.
+
+## Simplified normal workflow — version 0.3.0
+
+The owner requested a workflow their wife can use without debugging JSON IDs: Get ChatGPT prompt → discuss item/show photos in normal ChatGPT → Return JSON → paste in top panel → Check reply → Use as a new listing → review four fields → preview/fill Yahoo → upload photos/set other controls manually.
+
+The top **Start with ChatGPT** panel is independent of the selected record, including read-only references. Shared `portableBrief`, `portableTemplate` and `portableReply` use schema version 2 with no draft/revision/photo IDs. Authenticated POST `/api/imports` validates first, creates an internally named new local draft, and saves its plan unreviewed. Older version-1 replies are accepted here as new content: discard their draft/revision/photo mappings, show a notice, retain descriptions and add a caption review task when needed. Never substitute existing Sigma photos. No existing listing is overwritten.
+
+The visible text review checkbox permits the four saved, complete fields to be previewed/filled without photos. It resets on edits/save/reload and never records full-plan approval. Shipping/closing intentions, local photos, complete-plan review and the strict existing-record importer remain under advanced controls. Full-plan validation is unchanged. The generated prompt asks ChatGPT not to invent facts or numbered photo captions; photos are attached to ChatGPT and uploaded to Yahoo separately.
+
+Twenty Node tests cover portable replies, unknown fields, migration of older replies, no writes for malformed input and separate unreviewed records on repeated import. Browser fixtures verified prompt generation, schema-2 paste/check/new record/review without photos, older-ID/photo replies, and invalid JSON errors. No live Yahoo fields were changed for this feature. Restart the API and reload/reopen the unpacked extension to use v0.3.0; preserve unsaved edits first. Older sections below document historical versions.
+
+## Text-only test fill — 2026-12-01
+
+Owner authorized four-field testing without photos. Save the plan with complete-plan review unchecked, then explicitly select **I checked the four fields for a text-only test** under Review and fill. Shared `textFillBlockers` requires title, JA/EN descriptions, condition and positive price; full-plan blockers remain unchanged. The transient popup-only option permits preview/fill against an unchanged saved draft despite unfinished photos, settings and review tasks. It is never imported from JSON or persisted as full approval, and resets on edits/save/reload/reopening. Preview displays unfinished tasks and mode. Normal reviewed-plan validation and publication boundaries remain. No API restart is required for this option; reopen the popup after preserving unsaved changes.
+
 ## Current state for the next chat
 
 Desktop extension/API version 0.2.0 includes manual ChatGPT JSON exchange, file fallback, fresh human review and both reset controls. Read README and `docs/chatgpt-import.md` first; historical implementation notes below are retained as history. The original published Sigma record remains read-only.

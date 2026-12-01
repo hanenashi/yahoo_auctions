@@ -2,6 +2,10 @@
 
 ## Implemented locally
 
+- Japanese-first conversation and primary controls, owner-confirmed fact snapshots with per-change review, and Japanese repair requests with copy/file fallback. Prose consistency still requires human review. [日本語ガイド](user-guide.ja.md).
+
+- Normal ChatGPT workflow: get a reusable prompt, discuss/photos in ChatGPT, paste portable JSON, check and create a new local listing automatically, review four fields and fill; upload photos manually on Yahoo. No draft/revision/photo IDs to manage. Older replies are accepted as new listings with their identity/photo mappings discarded.
+
 - Authenticated loopback Node API with reusable public-plan validation.
 - Published Sigma record preserved as a read-only reference; legacy facts and history unchanged.
 - Chrome popup editor for bilingual public text, condition, provisional settings, ordered photo paths and unresolved review tasks.

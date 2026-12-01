@@ -1,6 +1,6 @@
 # Proposed Android companion and ChatGPT workflow
 
-Status: Android design proposal, December 1, 2026. No Android application, APK or mobile form adapter has been implemented. Desktop extension 0.2.0 now implements the generated ChatGPT brief, validated JSON import, review flow and file fallback described in [the import contract](chatgpt-import.md). Shared data-only JavaScript helpers are in `extension/lib/`; no OpenAI API integration is required.
+Status: Android design proposal, December 1, 2026. No Android application, APK or mobile form adapter has been implemented. Desktop extension 0.4.0 implements a reusable ChatGPT prompt and portable JSON import that creates a new listing automatically, without draft/revision/photo IDs. Review/fill text first and upload photos manually afterward. The desktop also provides Japanese conversation, protected owner facts and repair-request prompts; reuse these before designing the mobile interface. The strict existing-record exchange remains advanced. Reuse this simpler contract for a future phone app; see [the import contract](chatgpt-import.md). Shared data-only JavaScript helpers are in `extension/lib/`; no OpenAI API integration is required.
 
 ## Intended experience
 

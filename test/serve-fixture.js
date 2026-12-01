@@ -27,7 +27,9 @@ const files = {
   '/fixture.html': ['test/fixture.html', 'text/html'], '/form-tests.js': ['test/form-tests.js', 'text/javascript'],
   '/shim.js': ['test/shim.js', 'text/javascript'],
   '/lib/plan.js': ['extension/lib/plan.js', 'text/javascript'],
-  '/lib/chatgpt.js': ['extension/lib/chatgpt.js', 'text/javascript']
+  '/lib/chatgpt.js': ['extension/lib/chatgpt.js', 'text/javascript'],
+  '/lib/owner-facts.js': ['extension/lib/owner-facts.js', 'text/javascript'],
+  '/lib/i18n.js': ['extension/lib/i18n.js', 'text/javascript']
 };
 const server = http.createServer(async (req, res) => {
   try {

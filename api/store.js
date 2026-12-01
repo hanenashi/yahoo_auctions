@@ -2,6 +2,7 @@ import { readFile, readdir, mkdir, writeFile, realpath, stat, link, unlink } fro
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { blankPlan, validatePlan, digest, blockers, publicPayload } from './model.js';
+import { validateFacts } from '../extension/lib/owner-facts.js';
 
 export function store(root) {
   const validId = id => { if (typeof id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) || id.length > 100) throw Object.assign(new Error('Invalid listing ID'), { status: 400 }); return id; };
@@ -22,7 +23,7 @@ export function store(root) {
     try { selection = await json(path.join(directory(id), 'photo-selection.json')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
     return { id, status: m.status, reference_only: reference, metadata: m, photo_selection: selection,
       version: files.length, plan, hash: digest(plan), blockers: blockers(plan),
-      reviewed: Boolean(revision?.reviewed && !blockers(plan).length), payload: publicPayload(plan) };
+      reviewed: Boolean(revision?.reviewed && !blockers(plan).length), confirmed_facts: revision?.confirmed_facts ?? null, payload: publicPayload(plan) };
   }
   async function photo(id, relative) {
     validId(id);
@@ -41,6 +42,7 @@ export function store(root) {
     if (current.reference_only) throw Object.assign(new Error('Published/non-draft records are read-only references'), { status: 409 });
     if (body.version !== current.version) throw Object.assign(new Error('Record changed; reload before saving'), { status: 409 });
     const plan = validatePlan(body.plan);
+    const confirmedFacts = validateFacts(body.confirmed_facts ?? current.confirmed_facts);
     if (typeof body.reviewed !== 'boolean') throw Object.assign(new Error('reviewed must be boolean'), { status: 400 });
     for (const f of plan.photos) await photo(id, f);
     if (body.reviewed && blockers(plan).length) throw Object.assign(new Error('Resolve review blockers before marking reviewed'), { status: 400 });
@@ -49,7 +51,7 @@ export function store(root) {
     const file = path.join(dir, `${String(current.version + 1).padStart(8, '0')}.json`);
     const temp = path.join(dir, `${randomUUID()}.tmp`);
     try {
-      await writeFile(temp, JSON.stringify({ schema_version: 1, event: 'local_plan_saved', at: new Date().toISOString(), plan, reviewed: body.reviewed, payload: publicPayload(plan) }, null, 2) + '\n', { flag: 'wx' });
+      await writeFile(temp, JSON.stringify({ schema_version: 1, event: 'local_plan_saved', at: new Date().toISOString(), plan, reviewed: body.reviewed, confirmed_facts: confirmedFacts, payload: publicPayload(plan) }, null, 2) + '\n', { flag: 'wx' });
       // Publish only a complete revision; hard-link creation cannot overwrite an existing version.
       await link(temp, file);
     } catch (e) { if (e.code === 'EEXIST') throw Object.assign(new Error('Concurrent change; reload'), { status: 409 }); throw e; }

@@ -26,9 +26,13 @@ export function validatePlan(p) {
   if (!Array.isArray(p.review_required) || p.review_required.some(x => typeof x !== 'string' || !x.trim() || x.length > 2000)) fail('Invalid review_required');
   return p;
 }
-export function blockers(p) {
-  const result = [...p.review_required];
+export function textFillBlockers(p) {
+  const result = [];
   for (const key of ['title', 'description_ja', 'description_en', 'condition_label', 'opening_price_jpy']) if (!p[key] || (typeof p[key] === 'string' && !p[key].trim())) result.push(`Review ${key}`);
+  return result;
+}
+export function blockers(p) {
+  const result = [...p.review_required, ...textFillBlockers(p)];
   for (const [k, v] of Object.entries(p.shipping)) if (!v?.trim()) result.push(`Review shipping.${k}`);
   for (const [k, v] of Object.entries(p.closing)) if (!v) result.push(`Review closing.${k}`);
   if (!p.photos.length) result.push('Select and review photos');

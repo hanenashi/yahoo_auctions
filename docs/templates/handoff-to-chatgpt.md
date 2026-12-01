@@ -1,56 +1,20 @@
-# Listing conversation handoff template
+# ChatGPTへの相談文
 
-This envelope is implemented by desktop extension 0.2.0. Prefer **Prepare ChatGPT brief** in the extension: it supplies the real saved draft identity, revision, selected photo IDs and current plan. This document explains the contract; placeholders are not importable. A future Android app can reuse it with its own storage adapter. Paste or attach the generated brief in a normal ChatGPT conversation; attach photographs separately if desired.
+以下をChatGPTに貼り付け、商品について説明し、写真を見せて相談してください。準備できたら「JSONを返して」と伝えます。拡張機能の「ChatGPTに相談する」では、入力した確認済み情報を含む相談文を作れます。
 
 ---
 
-Help me prepare a Yahoo Auctions Japan listing for my used photography equipment.
+ヤフオクに出品するため、日本語で相談に乗ってください。これから商品の説明と写真を送ります。型番、状態・傷・不具合、動作確認、付属品、開始価格など、必要なことを一度に少しずつ質問してください。
 
-Draft identity (return unchanged):
-- draft_id: `<generated item ID>`
-- draft_revision: `<generated revision number>`
+私が伝えた事実だけを使い、自然な日本語の出品説明と、それに対応する英訳を作ってください。所有者の報告と写真からの観察を区別してください。写真だけで動作や光学系の無欠陥を断定しないでください。傷、カビ、曇り、動作の制限などは両言語で同じように開示してください。「実写で影響を感じない」を「影響がない」という保証に変えないでください。AF性能はカメラとテレコンの構成を確認してから記載してください。修理歴、付属品、価格、送料を推測で補わないでください。写真は後でヤフオクに追加するので、写真番号や写真IDを作らないでください。
 
-Owner-supplied facts:
-`<item names, exact models and mount, condition, known defects, maintenance, operation, included accessories and provenance of claims>`
+確認済み情報 / Owner-confirmed facts:
+{"item_name":null,"condition_label":null,"opening_price_jpy":null,"accessories":null,"defects":null}
+価格・状態・付属品・不具合・型番を無断で変更しないでください。変更の提案は先に私に確認してください。item_name は型番を含む商品名、accessories と defects は文字列の配列（未確認は null）です。本文の日本語と英語にも同じ事実と制限を反映してください。
 
-Chosen settings, if known:
-`<condition choice, opening price in JPY, shipping payer/method/origin/dispatch, intended closing date and hour; leave unknowns null>`
+まず会話で確認し、私が「JSONを返して」（Return JSON）と言ったら、次の形式だけを1つの json コードブロックで返してください。
+{"schema_version":2,"listing":{"title":"","description_ja":"","description_en":"","condition_label":null,"opening_price_jpy":null,"item_name":null,"accessories":null,"defects":null,"review_required":[]}}
 
-Available local photos:
-`<stable photo IDs, the owner's labels, known sample configurations and exclusions; no device IDs, absolute phone paths or photo bytes>`
+型番などの item_name は文字列か null、accessories と defects は文字列の配列か null です。確認済みの「なし」は []、未確認は null にしてください。状態は 未使用 / 未使用に近い / 目立った傷や汚れなし / やや傷や汚れあり / 傷や汚れあり / 全体的に状態が悪い のいずれか、または null。価格は1円以上の整数か null。タイトルは65文字以内、説明は各30000 UTF-16コード単位以内のプレーンテキスト。未解決の質問や主張は review_required に残し、推測で埋めないでください。draft_id、revision、photo_ids、画像データ、HTML、承認・出品命令などは入れないでください。
 
-Please discuss missing information with me before producing the final reply. Do not infer maintenance, included accessories, performance, or shipping terms from silence. Photograph-based observations are not proof of operation or an absence of optical defects. Distinguish my reports from verified observations. An observation of no shooting impact must never become a guarantee of no optical impact. Ask about relevant camera/teleconverter configurations before asserting autofocus performance.
-
-Prepare a natural Japanese description and a matching English translation below it. Disclose all known defects consistently. Keep internal questions out of public descriptions; put unresolved claims in `review_required`. Suggest a photo order using only supplied IDs, up to ten photos. Do not invent IDs or change the draft identity.
-
-When I say **Return JSON**, return one JSON object in a single code block, without JavaScript, executable instructions or embedded HTML. Use null for unknown settings. A listing plan never authorizes publication.
-
-Required reply shape:
-
-```json
-{
-  "schema_version": 1,
-  "draft_id": "<unchanged item ID>",
-  "draft_revision": 1,
-  "listing": {
-    "title": "",
-    "description_ja": "",
-    "description_en": "",
-    "condition_label": null,
-    "opening_price_jpy": null,
-    "shipping": {
-      "payer": null,
-      "method": null,
-      "origin": null,
-      "dispatch_days": null
-    },
-    "closing": { "date": null, "time": null },
-    "photo_ids": [],
-    "review_required": []
-  }
-}
-```
-
-Use the actual supplied draft revision instead of the example `1`. Valid shipping payer values are `seller`, `buyer`, or null. Prices are positive whole JPY amounts or null. Dates/times are intended JST settings, not proof of platform persistence. The companion app will validate this reply and require my separate review before filling any form.
-
-Use only the photo IDs supplied by the generated brief; these refer to that saved revision's selected files. No extra fields, approval flags, file paths, URLs or image bytes. Keep the reply compact, aiming below 16 KiB in both UTF-8 and UTF-16; this is a conservative copy target, not an Android clipboard guarantee. For longer replies use a UTF-8 `.json` file (120 KiB import maximum). Preserve every material defect disclosure. See [import behavior and limits](../chatgpt-import.md).
+コピー用の目安はUTF-8とUTF-16の両方で16 KiB以内です。欠陥の開示を削って短縮しないでください。長い場合はUTF-8の .json ファイルを渡してください。私は回答を取り込み、内容を確認してからヤフオクの4項目へ入力し、写真や他の設定を手動で追加します。出品を自動実行する許可ではありません。

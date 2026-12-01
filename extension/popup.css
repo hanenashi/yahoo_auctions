@@ -1,4 +1,5 @@
 :root { color-scheme: light; font: 14px/1.5 system-ui, sans-serif; color: #18332d; background: #f5f7f5; }
+[hidden] { display: none !important; }
 /* Give Chrome's popup an intrinsic width before its viewport has been sized. */
 html { width: 520px; }
 body { width: 520px; max-width: 100vw; margin: 0; padding: 20px; box-sizing: border-box; }
@@ -10,7 +11,28 @@ button:disabled { opacity: .45; cursor: default; } button:focus-visible, input:f
 fieldset { margin-top: 15px; border: 1px solid #b6c6bf; border-radius: 6px; padding: 12px; }
 details { margin: 12px 0; } summary { cursor: pointer; font-weight: 600; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; padding: 10px; max-height: 300px; overflow: auto; }
-.check { display: flex; gap: 10px; } .check input { width: auto; }
+.check { display: flex; gap: 10px; align-items: flex-start; overflow-wrap: anywhere; } .check input { width: auto; flex: 0 0 auto; }
 #status { border-top: 1px solid #b6c6bf; padding-top: 12px; } #status[data-error="true"] { color: #a12424; }
 #downloads a { display: block; padding: 4px; } #blockers { color: #7c4b10; }
 #briefDownloads a { display: block; padding: 5px 0; } #jsonSize, #briefSize { font-size: 12px; }
+#simpleDownloads a { display: block; padding: 5px 0; } #simpleSize { font-size: 12px; }
+
+#repairDownloads a { display: block; padding: 5px 0; } #listingSummary { padding: 10px; background: #e2eee8; border-radius: 5px; overflow-wrap: anywhere; }
+#repairSize, #simpleBriefSize { font-size: 12px; }
+header { display: flex; gap: 16px; align-items: center; justify-content: space-between; }
+header h1 { font-size: 20px; margin: 0; max-width: 290px; }
+.language { font-size: 11px; margin: 0; min-width: 110px; }
+.language select { font-size: 13px; padding: 6px; }
+.intro, .safety { color: #52675f; font-size: 13px; }
+.safety { text-align: center; margin: 20px 0 8px; }
+#simpleControls { border: 0; padding: 0; margin: 22px 0; }
+#simpleControls > legend, h2 { font-size: 17px; font-weight: 700; }
+#simpleControls > h2 { margin-top: 26px; padding-top: 22px; border-top: 1px solid #d3ddd7; }
+button.primary { background: #183f33; color: white; font-weight: 600; }
+#simplePrompt, #simpleValidate, #simpleApply, #preview, #fill { width: 100%; margin: 6px 0; min-height: 44px; }
+button.quiet { display: block; margin: 0 auto; border-color: transparent; background: transparent; }
+#simpleApply:disabled { display: none; }
+#advanced, #pairing { border-top: 1px solid #d3ddd7; padding-top: 12px; color: #52675f; }
+#editor { margin-top: 8px; }
+#simpleSize:empty, #simpleBriefSize:empty, #status:empty { display: none; }
+@media (max-width: 400px) { body { padding: 16px; } header { gap: 10px; } header h1 { font-size: 18px; } }

@@ -4,7 +4,7 @@ import { timingSafeEqual, randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { store } from './store.js';
-import { previewReply } from '../extension/lib/chatgpt.js';
+import { previewReply, portableReply } from '../extension/lib/chatgpt.js';
 
 export function createServer({ root, token, port = 17389 }) {
   const records = store(root);
@@ -31,6 +31,16 @@ export function createServer({ root, token, port = 17389 }) {
         for await (const chunk of req) { size += chunk.length; if (size > 256000) throw Object.assign(new Error('Request too large'), { status: 413 }); chunks.push(chunk); }
         try { const data = new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks)); const parsed = JSON.parse(data); if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error(); return parsed; }
         catch { throw Object.assign(new Error('Expected a JSON object'), { status: 400 }); }
+      }
+      if (parts.length === 2 && parts[0] === 'api' && parts[1] === 'imports' && req.method === 'POST') {
+        const input = await body();
+        if (!Object.hasOwn(input, 'text') || Object.keys(input).some(key => !['text', 'confirmed_facts', 'accepted_changes', 'facts_reviewed'].includes(key))) return reply(400, { error: 'Unexpected import fields' });
+        if (input.facts_reviewed !== undefined && typeof input.facts_reviewed !== 'boolean') return reply(400, { error: '確認欄をもう一度確認してください。' });
+        const imported = portableReply(input.text, input); // Validate BEFORE creating any files.
+        if (imported.facts_review_required && input.facts_reviewed !== true) return reply(400, { error: '本文の日本語と英語に確認済み情報が正しく残っていることを確認してください。' });
+        const id = `listing-${Date.now()}-${randomBytes(6).toString('hex')}`;
+        await records.create(id);
+        return reply(201, { record: await records.save(id, { version: 0, plan: imported.plan, reviewed: false, confirmed_facts: imported.confirmed_facts }), warnings: imported.warnings });
       }
       if (parts.length === 2 && parts[0] === 'api' && parts[1] === 'listings') {
         if (req.method === 'GET') return reply(200, await records.list());
