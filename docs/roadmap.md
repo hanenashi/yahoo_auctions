@@ -1,0 +1,23 @@
+# Roadmap
+
+## Implemented locally
+
+- Authenticated loopback Node API with reusable public-plan validation.
+- Published Sigma record preserved as a read-only reference; legacy facts and history unchanged.
+- Chrome popup editor for bilingual public text, condition, provisional settings, ordered photo paths and unresolved review tasks.
+- Complete immutable plan revisions with exact public payload snapshots and review state.
+- Explicit form preview, four-field fill and post-fill verification; no publication capability.
+- Numbered photo downloads, size/path checks, API tests and a disposable local browser fixture.
+
+## Next increments
+
+The [Android companion plan](android-workflow.md) and [ChatGPT handoff template](templates/handoff-to-chatgpt.md) describe a proposed phone-only workflow. First prove Yahoo authentication, form filling, photo upload and unpublished draft save/reopen on the target Android device; then build copy/paste JSON import and review. No Android application is implemented yet.
+
+1. Actual owner-loaded extension pairing, preview and fill have passed on a separate Sigma test draft. Continue checking Yahoo selectors afresh before using them for upcoming equipment.
+2. Add visual photo thumbnails, reordering and separate upload-copy preparation; verify order after upload.
+3. Extend field mapping to category, catalog, shipping and closing controls incrementally, after fixture coverage and a fresh inspection of the actual form. Keep a visible before/after plan.
+4. Consider explicitly triggered photo upload and unpublished draft saving. Require independent verification of photo order and clear draft-save confirmation; never add automatic publication.
+5. Add a separate desktop-sized local dashboard if useful as inventory grows.
+6. Add manual auction/publication/outcome events with supplied URLs and verified settings. Preserve historical snapshots and distinguish local planning from platform state.
+
+No scraping, polling, live sync, private Yahoo API or deployment is included. The owner authorized this public source repository and sanitized sample photos. Future listings require their own facts, reviews and price/shipping choices; publishing code is not permission to publish auctions or private runtime data.

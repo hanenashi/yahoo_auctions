@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-01",
+  "at": "2026-12-01T06:36:56.213Z",
+  "event": "platform_test_draft_saved_and_reopened",
+  "published": false,
+  "agent_used_publication_control": false,
+  "method": "Actual owner-loaded Chrome extension performed preview/fill/verification of four fields; connected browser controls handled category/catalog, photo upload and draft saving.",
+  "save_confirmation": "下書きを保存しました",
+  "draft_count_before": 1,
+  "draft_count_after": 2,
+  "title": "【テスト下書き】SIGMA APO 100-300mm F4 EX IF ペンタックスK用 2x EX付",
+  "opening_price_jpy": 40000,
+  "condition_label": "やや傷や汚れあり",
+  "category": "家電、AV、カメラ > カメラ、光学機器 > レンズ > 一眼カメラ用（オートフォーカス） > ペンタックス",
+  "catalog": "SIGMA シグマ APO 100-300mm F4 EX IF ペンタックス用",
+  "brand": "シグマ",
+  "shipping": {
+    "payer": "seller",
+    "method": "宅急便（EAZY）",
+    "origin": "北海道",
+    "dispatch_days": "3〜7日"
+  },
+  "photos": {
+    "count": 10,
+    "order_visually_verified": true,
+    "persisted_after_reopen": true,
+    "manifest": "photo-selection.json"
+  },
+  "descriptions": {
+    "ja_and_en_retained": true,
+    "aperture_dust_fungus_peeling_and_limitations_retained": true,
+    "internal_notes_excluded": true,
+    "af_claim_omitted": true,
+    "requested_payload_revision": 2,
+    "retained_html_length": 2086,
+    "platform_normalization": "Yahoo uppercased DIV/BR/HR tags and removed lang attributes; public wording was retained."
+  },
+  "closing": {
+    "saved_with_hour": "14時台",
+    "persists_in_draft": false,
+    "reopened_display": "12月4日 (金) 15時台",
+    "note": "Yahoo warned closing date/time are not saved. Re-select before publication; no final minute approved."
+  },
+  "existing_auction_and_original_record_modified": false,
+  "live_test_fixes": [
+    "Compare preview rows semantically despite Chrome object-key reordering",
+    "Normalize CRLF/CR descriptions before HTML rendering",
+    "Return structured injected errors"
+  ],
+  "checks": {
+    "api_tests": 7,
+    "local_browser_form_checks": 11,
+    "actual_extension_four_field_verification": "passed"
+  }
+}

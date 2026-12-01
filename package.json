@@ -1,0 +1,13 @@
+{
+  "name": "yahoo-auctions-local-assistant",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node api/server.js",
+    "test": "node --test test/*.test.js",
+    "test:fixture": "node test/serve-fixture.js",
+    "photos:restore": "node scripts/restore-public-photos.js"
+  }
+}

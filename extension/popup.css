@@ -1,0 +1,13 @@
+:root { color-scheme: light; font: 14px/1.5 system-ui, sans-serif; color: #18332d; background: #f5f7f5; }
+body { width: 520px; margin: 0; padding: 20px; box-sizing: border-box; }
+h1 { font-size: 23px; margin: 0 0 8px; } h2 { font-size: 18px; }
+label { display: block; margin: 12px 0; font-weight: 600; }
+input, select, textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 8px; border: 1px solid #8ba49a; border-radius: 4px; background: white; color: #18332d; font: inherit; }
+textarea { resize: vertical; } button { padding: 9px 12px; margin: 5px 6px 5px 0; border: 1px solid #416e60; border-radius: 5px; background: #e2eee8; color: #153e31; cursor: pointer; font: inherit; }
+button:disabled { opacity: .45; cursor: default; } button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid #b7791f; outline-offset: 2px; }
+fieldset { margin-top: 15px; border: 1px solid #b6c6bf; border-radius: 6px; padding: 12px; }
+details { margin: 12px 0; } summary { cursor: pointer; font-weight: 600; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; padding: 10px; max-height: 300px; overflow: auto; }
+.check { display: flex; gap: 10px; } .check input { width: auto; }
+#status { border-top: 1px solid #b6c6bf; padding-top: 12px; } #status[data-error="true"] { color: #a12424; }
+#downloads a { display: block; padding: 4px; } #blockers { color: #7c4b10; }

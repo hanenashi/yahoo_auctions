@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "id": "sigma-100-300-f4-draft-test-20261201",
+  "status": "draft",
+  "created_at": "2026-12-01T06:24:07.338Z",
+  "items": [
+    {
+      "name": "SIGMA APO 100-300mm F4 EX IF",
+      "mount": "Pentax K",
+      "serial_number": null
+    },
+    {
+      "name": "SIGMA APO TELE CONVERTER 2x EX",
+      "mount": "Pentax K",
+      "serial_number": null
+    }
+  ],
+  "review_required": [],
+  "history": [
+    {
+      "event": "local_record_created",
+      "at": "2026-12-01T06:24:07.338Z",
+      "event_id": "3ccd430f-70c8-4694-a333-28dbd9b74d40"
+    },
+    {
+      "date": "2026-12-01",
+      "event": "platform_test_draft_saved_and_reopened",
+      "note": "Separate test draft saved, reopened and verified. Existing Sigma auction unchanged. No publication."
+    }
+  ],
+  "record_type": "unpublished_workflow_test",
+  "source_listing_id": "sigma-100-300-f4-pentax-kit",
+  "test_authorization": "Owner explicitly requested testing a new auction with the same Sigma information; draft only, no publication.",
+  "omitted_claims": [
+    "AF performance omitted because teleconverter configuration remains unconfirmed."
+  ],
+  "setting_basis": "Reused Sigma settings at owner request. Closing date/hour copied for draft testing; no final minute or publication approved.",
+  "draft_on_platform": {
+    "saved": true,
+    "published": false,
+    "title": "【テスト下書き】SIGMA APO 100-300mm F4 EX IF ペンタックスK用 2x EX付",
+    "saved_on": "2026-12-01",
+    "photo_count": 10,
+    "closing_requires_reselection": true
+  }
+}

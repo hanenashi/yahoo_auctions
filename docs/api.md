@@ -1,0 +1,45 @@
+# Local API contract (version 1)
+
+Base: `http://127.0.0.1:17389`. All data routes require `Authorization: Bearer <pairing-token>`. JSON writes require `Content-Type: application/json`. The server binds only to IPv4 loopback, requires an exact Host header, rejects web-page origins, allows Chrome extension origins with token authentication, and limits JSON bodies to 256 KB. CORS preflights expose no data. Requests without an Origin are accepted for local CLI clients with the token.
+
+| Method | Path | Behavior |
+| --- | --- | --- |
+| GET | `/api/listings` | Local IDs, statuses and reference titles |
+| POST | `/api/listings` | Create an empty local draft with `{ "id": "camera-kit" }` |
+| GET | `/api/listings/<id>` | Metadata, historical photo selection, current plan, revision, hash, blockers, reviewed flag, exact public payload |
+| PUT | `/api/listings/<id>/plan` | Save `{ "version": 0, "plan": { ... }, "reviewed": false }` as the next immutable revision |
+| GET | `/api/listings/<id>/photo?file=<encoded-repository-path>` | Return a selected saved-plan photo, below 5,000,000 bytes |
+
+Response errors use `{ "error": "message" }`: 400 invalid input, 401 missing/wrong token, 403 origin/Host rejection, 404 missing resource, 409 existing ID/read-only reference/stale revision, 413 oversized request, 415 wrong content type. Revision saves publish a complete file atomically using exclusive hard-link creation; conflicting requests cannot overwrite one another. Temporary `.tmp` files from an interrupted write are ignored. This implementation expects a local filesystem supporting hard links, such as NTFS.
+
+## Plan example
+
+```json
+{
+  "schema_version": 1,
+  "title": "",
+  "description_ja": "",
+  "description_en": "",
+  "condition_label": null,
+  "opening_price_jpy": null,
+  "shipping": {
+    "payer": null,
+    "method": null,
+    "origin": null,
+    "dispatch_days": null
+  },
+  "closing": { "date": null, "time": null },
+  "photos": [],
+  "review_required": []
+}
+```
+
+`api/model.js` defines and enforces the schema. All top-level fields are required and unknown top-level keys are rejected. Public text must be strings; title limit is 65 JavaScript UTF-16 code units, description limit 30,000 per language. A price is a positive safe integer in JPY or null. Condition must match one of the six Japanese options in the editor. Shipping payer is `seller`, `buyer` or null. Other shipping values are strings of up to 200 characters or null. Closing date is valid `YYYY-MM-DD` and time is `HH:mm`, interpreted as intended JST settings. These are reviewed manually against Yahoo's allowed dates and hour ranges.
+
+Photo paths are unique, ordered, repository-relative JPG/JPEG/PNG paths under `assets/photos/<id>/`; traversal and resolved escapes from that listing photo directory are rejected. Files must exist and be below 5 MB to save a selected-photo plan. No resizing or original-file writes occur. Review tasks are nonempty strings.
+
+Marking `reviewed: true` requires all public fields, shipping/closing choices and at least one photo, with no unresolved review tasks. It records review for filling only. It never authorizes publication. A new revision has its own review state, and browser edits clear the checkbox. Preview/fill rechecks revision and SHA-256 plan hash. Completeness checks do not prove the truth of claims or quality of translations.
+
+Descriptions are escaped as plain text with normalized line endings, Japanese first and English below. Arbitrary supplied HTML is displayed literally. Only these dedicated fields feed the public payload; Markdown drafts, metadata notes and review tasks never render into it. Yahoo may normalize HTML tags and remove language attributes when saving; the retained platform description must be checked after reopening. Yahoo also warns that closing date/time are not saved in drafts, so those plan fields remain intentions requiring fresh manual selection.
+
+Records whose status is not `draft`, or that carry an auction ID, are read-only through this API. Existing metadata is not migrated or rewritten; new records use inventory schema version 2, while the separate reusable plan has schema version 1. Historical events remain intact. There is no endpoint to change an auction, delete history, submit a form, query Yahoo, or record an unverified sale.

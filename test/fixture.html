@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Local listing form fixture</title>
+<body><h1>Local test fixture</h1><form id="listingForm">
+<label>Title<input id="fleaTitleForm" maxlength="65" value="Previous title"></label>
+<label>Condition<select name="istatus"><option value="used">やや傷や汚れあり</option><option value="worn">傷や汚れあり</option></select></label>
+<label>HTML description<textarea name="Description_plain_work">Previous description</textarea></label>
+<label>Price<input id="auc_StartPrice_auction" type="text" value="1000"></label>
+<button id="draft_save">Save draft (fixture)</button><button id="publish">Publish (fixture)</button>
+</form><script>window.submissions = 0; window.clicks = 0; document.querySelector('form').addEventListener('submit', e => { e.preventDefault(); window.submissions++; }); document.querySelectorAll('button').forEach(b => b.addEventListener('click', () => window.clicks++));</script></body></html>

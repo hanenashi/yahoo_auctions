@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Listing helper</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+<h1>Local listing helper</h1><p>Prepare a listing, review its exact contents, then fill the open new-listing form.</p>
+<details id="pairing"><summary>API connection</summary><label>Pairing token <input id="token" type="password" autocomplete="off"></label><button id="connect">Connect</button></details>
+<label>Listing <select id="listing"><option value="">Connect to load records</option></select></label><button id="reload">Reload selected record</button>
+<details><summary>Create a listing</summary><label>New ID <input id="newId" placeholder="pentax-camera-kit" pattern="[a-z0-9-]+"></label><button id="create">Create local record</button></details>
+<p id="recordInfo"></p>
+<details id="reference" hidden><summary>Reference metadata and history</summary><pre id="metadata"></pre></details>
+<fieldset id="editor" disabled><legend>Public listing plan</legend>
+<label>Japanese title (65 characters maximum)<input id="title" maxlength="65"></label>
+<label>Japanese public description<textarea id="ja" rows="6"></textarea></label>
+<label>Matching English public description<textarea id="en" rows="6"></textarea></label>
+<label>Condition<select id="condition"><option value="">Unknown / needs review</option><option>未使用</option><option>未使用に近い</option><option>目立った傷や汚れなし</option><option>やや傷や汚れあり</option><option>傷や汚れあり</option><option>全体的に状態が悪い</option></select></label>
+<label>Opening price (JPY)<input id="price" type="number" min="1" step="1"></label>
+<label>Shipping payer<select id="payer"><option value="">Unknown</option><option value="seller">Seller</option><option value="buyer">Buyer</option></select></label>
+<label>Shipping method<input id="method"></label><label>Origin prefecture<input id="origin"></label><label>Dispatch days<input id="dispatch"></label>
+<label>Closing date (JST)<input id="date" type="date"></label><label>Closing time (JST)<input id="time" type="time"></label>
+<p>Yahoo does not retain closing date and time when reopening a saved draft. Set them again on Yahoo before publication.</p>
+<label>Ordered photo paths (one per line, up to 10)<textarea id="photos" rows="4" placeholder="assets/photos/listing-id/item/photo.jpg"></textarea></label>
+<label>Unresolved claims / review tasks (one per line)<textarea id="reviews" rows="3"></textarea></label>
+<p>Check defects, owner-reported claims, both translations, accessories, all photos, price, shipping and closing settings.</p>
+<label class="check"><input id="reviewed" type="checkbox"> I reviewed this complete local plan for form filling.</label>
+<button id="save">Save local revision</button></fieldset>
+<h2>Review and fill</h2><div id="blockers"></div>
+<p>Version 1 fills title, HTML description, condition and opening price. Set category, catalog, shipping and closing settings on Yahoo manually. Save the Yahoo draft manually after review.</p>
+<button id="photosDownload" disabled>Download numbered upload photos</button><div id="downloads"></div>
+<button id="preview" disabled>Preview changes on current tab</button><pre id="changes"></pre>
+<button id="fill" disabled>Fill the four previewed fields</button>
+<p id="status" role="status" aria-live="polite">Start the local API with npm start.</p>
+<script type="module" src="popup.js"></script>
+</body></html>

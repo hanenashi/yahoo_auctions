@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "id": "sigma-100-300-f4-pentax-kit",
+  "status": "active",
+  "created_on": "2026-12-01",
+  "updated_on": "2026-12-01",
+  "source": "Owner-supplied details and local photos; no physical inspection performed.",
+  "items": [
+    {
+      "name": "SIGMA APO 100-300mm F4 EX IF",
+      "mount": "Pentax K",
+      "serial_number": null
+    },
+    {
+      "name": "SIGMA APO TELE CONVERTER 2x EX",
+      "mount": "Pentax K",
+      "serial_number": null
+    }
+  ],
+  "pricing": {
+    "currency": "JPY",
+    "target_amount_approx": 40000,
+    "proposed_only": false,
+    "opening_price": 40000,
+    "buy_now_price": null,
+    "approved": true,
+    "approval_basis": "Owner published auction; opening price verified on live page."
+  },
+  "condition": {
+    "professional_maintenance": {
+      "owner_reported": true,
+      "approximately_years_before_record": 4,
+      "date": null,
+      "provider": null,
+      "scope": null,
+      "documentation_available": null
+    },
+    "optics": {
+      "small_dust": true,
+      "fungus": "One faint peripheral fungus spot visible under strong light, owner reported.",
+      "shooting_observation": "Owner has observed no impact in actual shooting; this is not a guarantee of no optical effect."
+    },
+    "exterior": {
+      "finish_loss": "Finish peeling on the rear two barrel sections exposes shiny metal.",
+      "sticky_coating": false
+    },
+    "operation": {
+      "zoom_focus": "Owner reports smooth and fast operation.",
+      "autofocus_owner_report": "Works perfectly in normal light on K-5 II and in almost all cases on K-1.",
+      "autofocus_tc_configuration": "unconfirmed",
+      "autofocus_public_claim_approved": false,
+      "aperture_owner_report": "Moves smoothly without sticking."
+    },
+    "teleconverter": "Owner reports pristine condition; detailed inspection and photos pending."
+  },
+  "included_accessories_owner_reported": [
+    "UV protector",
+    "caps",
+    "cases",
+    "tripod collar",
+    "hood"
+  ],
+  "accessory_inventory_confirmed": false,
+  "photos": {
+    "availability": "10 selected photos visible on live auction; all 18 originals retained locally",
+    "local_directory": "assets/photos/sigma-100-300-f4-pentax-kit",
+    "samples": [
+      {
+        "source_id": "6285",
+        "file": "assets/photos/sigma-100-300-f4-pentax-kit/heron/IMGP5383_oka.jpg",
+        "subject": "right-facing heron",
+        "lens": "Sigma alone",
+        "camera": "Pentax K-1",
+        "teleconverter": false,
+        "mapping_basis": "Owner supplied these replacement filenames; matched by visible heron direction to earlier owner-reported lens/TC mapping. Camera confirmed by EXIF; TC status is owner reported, not established by EXIF."
+      },
+      {
+        "source_id": "6282",
+        "file": "assets/photos/sigma-100-300-f4-pentax-kit/heron/IMGP5356_oka.jpg",
+        "subject": "left-facing heron",
+        "lens": "Sigma + Sigma 2x TC",
+        "camera": "Pentax K-1",
+        "teleconverter": true,
+        "mapping_basis": "Owner supplied these replacement filenames; matched by visible heron direction to earlier owner-reported lens/TC mapping. Camera confirmed by EXIF; TC status is owner reported, not established by EXIF."
+      }
+    ],
+    "excluded": [
+      {
+        "source_id": "6237",
+        "reason": "Different lens: SMC Pentax-DA 55-300mm F4-5.8 ED on K-5 II."
+      }
+    ],
+    "item_files": [
+      "assets/photos/sigma-100-300-f4-pentax-kit/item/PXL_20261201_041241817.jpg",
+      "assets/photos/sigma-100-300-f4-pentax-kit/item/PXL_20261201_041425919.jpg",
+      "assets/photos/sigma-100-300-f4-pentax-kit/item/PXL_20261201_041514567.jpg",
+      "assets/photos/sigma-100-300-f4-pentax-kit/item/PXL_20261201_041525518.jpg",
+      "assets/photos/sigma-100-300-f4-pentax-kit/item/PXL_20261201_041923476.jpg",
+      "assets/photos/sigma-100-300-f4-pentax-kit/item/PXL_20261201_042037854.jpg",
+      "assets/photos/sigma-100-300-f4-pentax-kit/item/PXL_20261201_042038006.jpg",
+      "assets/photos/sigma-100-300-f4-pentax-kit/item/PXL_20261201_042107291.jpg",
+      "assets/photos/sigma-100-300-f4-pentax-kit/item/PXL_20261201_042129632.jpg",
+      "assets/photos/sigma-100-300-f4-pentax-kit/item/PXL_20261201_042143171.jpg",
+      "assets/photos/sigma-100-300-f4-pentax-kit/item/PXL_20261201_042154793.jpg",
+      "assets/photos/sigma-100-300-f4-pentax-kit/item/PXL_20261201_042215256.jpg",
+      "assets/photos/sigma-100-300-f4-pentax-kit/item/PXL_20261201_042237809.jpg",
+      "assets/photos/sigma-100-300-f4-pentax-kit/item/PXL_20261201_042307554.MACRO_FOCUS.jpg",
+      "assets/photos/sigma-100-300-f4-pentax-kit/item/PXL_20261201_042311487.jpg",
+      "assets/photos/sigma-100-300-f4-pentax-kit/item/PXL_20261201_042323400.MACRO_FOCUS.jpg"
+    ],
+    "import_manifest": "listings/sigma-100-300-f4-pentax-kit/photo-import.json",
+    "selection_file": "listings/sigma-100-300-f4-pentax-kit/photo-selection.json"
+  },
+  "draft_file": "draft.ja.md",
+  "review_required": [
+    "Confirm whether the AF reports on K-5 II and K-1 apply with or without the 2x TC; omit AF claims from public draft until clarified.",
+    "Review imported item, defect, accessory and sample photos; select final auction images and confirm sample lens/TC mapping.",
+    "Confirm exact accessory counts, fit, maintenance details and any available documentation.",
+    "Approve final Japanese title, condition wording, photos and sale price/settings.",
+    "Choose category, shipping method, shipping cost, dispatch time and other auction terms."
+  ],
+  "auction": {
+    "platform": "Yahoo Auctions Japan",
+    "auction_id": "u1254469928",
+    "url": "https://auctions.yahoo.co.jp/jp/auction/u1254469928",
+    "published_at": "2026-12-01T14:56:00+09:00",
+    "scheduled_end_at": "2026-12-04T14:15:00+09:00",
+    "timestamp_precision": "minute (as displayed on live auction page)",
+    "condition_label": "やや傷や汚れあり",
+    "automatic_extension": true,
+    "published_by_agent": false,
+    "verification_date": "2026-12-01",
+    "ended_at": null,
+    "sold_price": null,
+    "shipping": {
+      "payer": "seller",
+      "buyer_cost_jpy": 0,
+      "method": "おてがる配送宅急便",
+      "origin_prefecture": "北海道",
+      "dispatch_days": "3〜7日"
+    }
+  },
+  "approval": {
+    "ready_for_submission": false,
+    "explicit_user_approval": false,
+    "approved_at": null,
+    "publication_record": "Owner reported publication, verified on live page. No authorization for future agent publication or auction changes is inferred."
+  },
+  "history": [
+    {
+      "date": "2026-12-01",
+      "event": "draft_created",
+      "note": "Local skeleton and owner-reported inventory created. No auction submitted or published by this workflow."
+    },
+    {
+      "date": "2026-12-01",
+      "event": "photos_imported",
+      "note": "Copied latest 16 DCIM/Camera photos via ADB; SHA-256 matched device originals. Owner added 2 renamed heron samples; mapped by direction, K-1 confirmed by EXIF. Originals preserved; no auction upload or publication."
+    },
+    {
+      "date": "2026-12-01",
+      "event": "platform_draft_saved",
+      "note": "Saved Japanese title and description, Pentax AF lens category, Sigma product, 傷や汚れあり condition, provisional JPY 40000 opening price, and 10 owner-approved photos in agreed order. Seller-paid shipping approved. No publication; origin, closing time and other existing settings await review. AF claim omitted pending TC clarification."
+    },
+    {
+      "date": "2026-12-01",
+      "event": "bilingual_draft_saved",
+      "note": "Owner changed condition to やや傷や汚れあり. Preserved this selection and Japanese text; appended matching English translation below, including dust, fungus, peeling finish and sample photo mapping. Yahoo confirmed draft saved. No publication."
+    },
+    {
+      "date": "2026-12-01",
+      "event": "aperture_note_added",
+      "note": "Owner reports smooth aperture movement without sticking; added to both Japanese and English descriptions and saved Yahoo draft. No publication."
+    }
+  ],
+  "draft_on_platform": {
+    "saved": true,
+    "saved_on": "2026-12-01",
+    "published": false,
+    "title": "SIGMA APO 100-300mm F4 EX IF ペンタックスK用 2x EXテレコン付",
+    "condition_label": "やや傷や汚れあり",
+    "category": "家電、AV、カメラ > カメラ、光学機器 > レンズ > 一眼カメラ用（オートフォーカス） > ペンタックス",
+    "brand": "シグマ",
+    "opening_price_provisional_jpy": 40000,
+    "shipping_payer": "seller",
+    "shipping_payer_approved": true,
+    "existing_settings_pending_review": {
+      "origin_prefecture": "北海道",
+      "delivery_method": "宅急便（EAZY）",
+      "dispatch_days": "3〜7日",
+      "closing_date": "2026-12-04",
+      "closing_hour_jst": 14,
+      "automatic_relists": 3
+    },
+    "photo_count": 10,
+    "description_languages": [
+      "ja",
+      "en"
+    ],
+    "description_order": "Japanese first, English translation below"
+  },
+  "english_draft_file": "draft.en.md",
+  "publication_history": [
+    {
+      "date": "2026-12-01",
+      "event": "auction_published_by_owner",
+      "auction_id": "u1254469928",
+      "note": "Owner reported live auction; verified 10 photos, Japanese and English descriptions including aperture note, JPY 40000 opening price, seller-paid shipping, start Dec 1 14:56 JST and scheduled end Dec 4 14:15 JST. Automatic extension enabled. Earlier draft records describe the state before publication."
+    }
+  ]
+}

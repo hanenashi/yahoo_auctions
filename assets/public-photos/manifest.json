@@ -1,0 +1,183 @@
+{
+  "metadata_removed": [
+    "EXIF",
+    "XMP",
+    "IPTC",
+    "JPEG comments",
+    "non-JFIF/non-ICC application segments",
+    "trailing data"
+  ],
+  "pixel_data_reencoded": false,
+  "files": [
+    {
+      "file": "sigma-100-300-f4-draft-test-20261201/upload/01-PXL_20261201_041241817.jpg",
+      "bytes": 3419106,
+      "sha256": "40e5c665495ef23ac887ed5b1d4162919d258f61911dcdc591f5028ebe213a21"
+    },
+    {
+      "file": "sigma-100-300-f4-draft-test-20261201/upload/02-PXL_20261201_042143171.jpg",
+      "bytes": 2846624,
+      "sha256": "8b897e8f13f5e35feb83ef9c88636f072210164c7df9dbfae64744343b0de202"
+    },
+    {
+      "file": "sigma-100-300-f4-draft-test-20261201/upload/03-PXL_20261201_042154793.jpg",
+      "bytes": 2293847,
+      "sha256": "b905141a332195d1b07cea4604920a50d05c4c00168008bf562a4ffd83542f48"
+    },
+    {
+      "file": "sigma-100-300-f4-draft-test-20261201/upload/04-PXL_20261201_041514567.jpg",
+      "bytes": 1671382,
+      "sha256": "9edd211b1fba3eae2a01fe6d282694a6004c3621e1c09d69f1f99857dc257fbe"
+    },
+    {
+      "file": "sigma-100-300-f4-draft-test-20261201/upload/05-PXL_20261201_041923476.jpg",
+      "bytes": 1443756,
+      "sha256": "7a67b44742e698ca06666ad325378a84ffca7e6e1bc9d952ddf947d5a9b76f22"
+    },
+    {
+      "file": "sigma-100-300-f4-draft-test-20261201/upload/06-PXL_20261201_042107291.jpg",
+      "bytes": 2310911,
+      "sha256": "e83340b567a0f474031e34ad1d897ce9d77f1e972b34ce645a240ef6fa2f60b2"
+    },
+    {
+      "file": "sigma-100-300-f4-draft-test-20261201/upload/07-PXL_20261201_042323400.MACRO_FOCUS.jpg",
+      "bytes": 2870827,
+      "sha256": "8283f3c796e702f9025ebff921e954367cbd51b6e575fdd239f08e7079267b23"
+    },
+    {
+      "file": "sigma-100-300-f4-draft-test-20261201/upload/08-PXL_20261201_042311487.jpg",
+      "bytes": 1843899,
+      "sha256": "b991bb90dc0ef3f45c7944451e4de4de728453d37cf4cea391287f58f0a7942b"
+    },
+    {
+      "file": "sigma-100-300-f4-draft-test-20261201/upload/09-IMGP5383_oka.jpg",
+      "bytes": 2259271,
+      "sha256": "78f2c9168e8becc56b552104ba3423f753a5f682bbbe461d6842d4cdae800f6f"
+    },
+    {
+      "file": "sigma-100-300-f4-draft-test-20261201/upload/10-IMGP5356_oka.jpg",
+      "bytes": 1812133,
+      "sha256": "422a705ade4e8d6fbf9a80da371c65cd487150e4f8d4381b1912602d302ecbc6"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/contact-sheet.jpg",
+      "bytes": 159258,
+      "sha256": "c19a293d4514d7f0eb2048eaca575ff8f29015628f70e64892e00e295f057eb8"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/glass-review.jpg",
+      "bytes": 155989,
+      "sha256": "ed0bb13a8038ff997ebd18f31fcbf576f1d5ff78d7a9aa127728784202662313"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/heron/IMGP5356_oka.jpg",
+      "bytes": 8974622,
+      "sha256": "1cf5a5069edb0cbc4d113759e4a1c2746961b7c172db9119881a7097861d1b2d"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/heron/IMGP5383_oka.jpg",
+      "bytes": 10532356,
+      "sha256": "38c147f6041a0a2eac76c069e1ff0c9bf429d672da1bdb302a42e77ff0c08463"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/heron-contact-sheet.jpg",
+      "bytes": 78606,
+      "sha256": "0f0f11dc8663db710c7df7f81e53bb69a01ed51b04555fdd159e3acea15f4f08"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/item/PXL_20261201_041241817.jpg",
+      "bytes": 3419106,
+      "sha256": "40e5c665495ef23ac887ed5b1d4162919d258f61911dcdc591f5028ebe213a21"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/item/PXL_20261201_041425919.jpg",
+      "bytes": 2921721,
+      "sha256": "ba8638f1d249d118a2da6bc874265858eda8271e5a572abd03d387553dff0340"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/item/PXL_20261201_041514567.jpg",
+      "bytes": 1671382,
+      "sha256": "9edd211b1fba3eae2a01fe6d282694a6004c3621e1c09d69f1f99857dc257fbe"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/item/PXL_20261201_041525518.jpg",
+      "bytes": 1412511,
+      "sha256": "e8f2a372555417c72a570dd7b42732e77f22b6281299a5c0d69c7afd4c2a4207"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/item/PXL_20261201_041923476.jpg",
+      "bytes": 1443756,
+      "sha256": "7a67b44742e698ca06666ad325378a84ffca7e6e1bc9d952ddf947d5a9b76f22"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/item/PXL_20261201_042037854.jpg",
+      "bytes": 1347822,
+      "sha256": "63ab866f099d457a6676ebd7d9c226140e0db1575472b340be2a674afcc5cd67"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/item/PXL_20261201_042038006.jpg",
+      "bytes": 1338169,
+      "sha256": "a770c7cdbb7ba2b8f77e66223a178ecac3fd3435ea29be94a95981c96bd268b1"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/item/PXL_20261201_042107291.jpg",
+      "bytes": 2310911,
+      "sha256": "e83340b567a0f474031e34ad1d897ce9d77f1e972b34ce645a240ef6fa2f60b2"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/item/PXL_20261201_042129632.jpg",
+      "bytes": 3014599,
+      "sha256": "e14e85515b1dfc0ffd08e0d90b355a93e0bcd430f3cd18f76e1c01c7fc4332ad"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/item/PXL_20261201_042143171.jpg",
+      "bytes": 2846624,
+      "sha256": "8b897e8f13f5e35feb83ef9c88636f072210164c7df9dbfae64744343b0de202"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/item/PXL_20261201_042154793.jpg",
+      "bytes": 2293847,
+      "sha256": "b905141a332195d1b07cea4604920a50d05c4c00168008bf562a4ffd83542f48"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/item/PXL_20261201_042215256.jpg",
+      "bytes": 3242293,
+      "sha256": "b5ee84297371dab8ceee1e9e1827d0e4a2e793bfd34d299bc348ad05bbfb7832"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/item/PXL_20261201_042237809.jpg",
+      "bytes": 4101677,
+      "sha256": "1660961657ad0ea942b4b33de88db8925ebb3c61ee73bfd2815ba894a2fbb542"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/item/PXL_20261201_042307554.MACRO_FOCUS.jpg",
+      "bytes": 2014019,
+      "sha256": "7963e23e390bb5f1dd8f4eb99eef3e1de97eaa1c3b1a0a0490cac81b5bf787d1"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/item/PXL_20261201_042311487.jpg",
+      "bytes": 1843899,
+      "sha256": "b991bb90dc0ef3f45c7944451e4de4de728453d37cf4cea391287f58f0a7942b"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/item/PXL_20261201_042323400.MACRO_FOCUS.jpg",
+      "bytes": 2870827,
+      "sha256": "8283f3c796e702f9025ebff921e954367cbd51b6e575fdd239f08e7079267b23"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/proposed-10-contact-sheet.jpg",
+      "bytes": 172459,
+      "sha256": "c74887921b1a50023c12009f7ae02c3d693103deea29d7dc3433ac24e26e669b"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/upload/IMGP5356_oka.jpg",
+      "bytes": 1812133,
+      "sha256": "422a705ade4e8d6fbf9a80da371c65cd487150e4f8d4381b1912602d302ecbc6"
+    },
+    {
+      "file": "sigma-100-300-f4-pentax-kit/upload/IMGP5383_oka.jpg",
+      "bytes": 2259271,
+      "sha256": "78f2c9168e8becc56b552104ba3423f753a5f682bbbe461d6842d4cdae800f6f"
+    }
+  ]
+}
