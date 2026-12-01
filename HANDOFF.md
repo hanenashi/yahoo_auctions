@@ -2,6 +2,30 @@
 
 Prepared 2026-12-01 (Asia/Tokyo).
 
+## Current state for the next chat
+
+Desktop extension/API version 0.2.0 includes manual ChatGPT JSON exchange, file fallback, fresh human review and both reset controls. Read README and `docs/chatgpt-import.md` first; historical implementation notes below are retained as history. The original published Sigma record remains read-only.
+
+The owner saved ChatGPT-authored text as local test revision 3 (`sigma-100-300-f4-draft-test-20261201`). Revision-2 example replies/prompts are now stale; generate a fresh brief from the selected saved record. This revision records local review only and does not establish another Yahoo draft save, upload or publication. Sixteen automated tests and fifteen browser form checks pass. Editor clear/reload and clear/reimport also passed in disposable browser fixtures. Actual Yahoo clear remains an owner-triggered check; Android is still a proposal.
+
+This update is prepared for the owner's explicitly requested public push. Credentials, private provenance, untouched originals and infrastructure audit material stay ignored. The running loopback API is local only. Reopen the popup to load current assets; preserve unsaved edits first. Reload the unpacked extension if Chrome retains older assets.
+
+## Reset controls — 2026-12-01
+
+Owner requested both editor and Yahoo-form clearing. **Clear extension editor** empties the unsaved plan/JSON and clears approval, retaining all stored history and photo files. Reload restores the saved plan. The freshly cleared editor permits reimport against the same saved revision; subsequent manual edits require saving first. Saving a blank plan increments the revision and invalidates old replies. **Preview clearing Yahoo fields** and **Clear the four previewed Yahoo fields** clear only title/HTML description/condition/price on supported new-listing pages. Active-tab, stale-value and post-write checks remain; no photos, submission or saved drafts are touched. Fixture coverage now includes clear preview, stale-clear rejection, clearing a select without an empty option and no submit/save clicks. Sixteen Node tests and fifteen browser form checks pass; actual Yahoo clearing remains an owner-triggered check.
+
+## ChatGPT JSON import implemented — 2026-12-01
+
+Follow-up screenshot exposed Yahoo's alternate new-listing path `/jp/show/submit?category=0`. The form guard now accepts that exact path and `/sell/jp/show/submit` on the HTTPS Yahoo origin, retaining existing-auction and field preflight checks. A regression test covers both routes and rejects other origins, ports, confirmations and auction-ID targets. Sixteen automated tests and eleven browser form checks pass. Chrome popup intrinsic width is now explicitly 520px to prevent its viewport sizing collapsing the editor into a narrow strip. Reopen the popup to load the fix; preserve unsaved editor changes first. Actual Yahoo preview on this alternate path remains an owner check after reopening; select category and HTML description mode first.
+
+Extension/API version 0.2.0 adds **ChatGPT brief & JSON import**. Save a local draft first; generate a bound brief, discuss it in normal ChatGPT and ask Return JSON. Paste raw JSON or one complete code block, or select a UTF-8 `.json` file. Validate/preview, explicitly load into the unsaved editor, review and save. Loading always clears review; no AI reply approves or fills anything automatically.
+
+- Shared browser/Node helpers: `extension/lib/plan.js` and `extension/lib/chatgpt.js`. `api/model.js` re-exports validation/rendering and retains Node hashing. Authenticated POST `import-preview` validates but never saves. UTF-8 request bodies are decoded only after collecting chunks.
+- Replies require exact versioned fields, matching saved draft ID/revision and unique supplied photo IDs. Those IDs map to that revision's selected local paths. Unsupported fields, arbitrary paths, stale identities and published references fail. Preview includes changes, blockers and source hash; applying rechecks freshness.
+- Suggested clipboard budget: 16 KiB in both UTF-8 and UTF-16, not a guaranteed Android limit. Live counters and longer `.md` brief / `.json` reply file transfers avoid relying on the clipboard. Import maximum 120 KiB. Images stay outside JSON. See `docs/chatgpt-import.md` and README.
+- Fifteen automated tests pass, including malformed/truncated JSON, wrong/stale identity, photo IDs, review, byte budgets, brief privacy and HTTP UTF-8 chunk boundaries. Disposable browser fixtures verified brief generation, paste/fence/file import, preview without editor changes, load clearing review/fill, unreviewed save and stale reply rejection. No live Yahoo form was changed for this feature. Android and actual updated Chrome packaging remain device checks.
+- Restart the local API and reload the unpacked Chrome extension after updating. No new extension permissions. Android remains a proposal requiring a storage adapter and on-device Yahoo feasibility work; earlier statements below that desktop import is unimplemented are superseded by this section.
+
 ## Public source and Android proposal — 2026-12-01
 
 The owner authorized updating the documentation and pushing this repository publicly, including listing records and auction photographs. This authorizes source publication only; existing auction-publication approval rules still apply.

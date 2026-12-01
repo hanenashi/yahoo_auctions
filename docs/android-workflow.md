@@ -1,6 +1,6 @@
 # Proposed Android companion and ChatGPT workflow
 
-Status: design proposal, December 1, 2026. No Android application, APK, mobile form adapter, mobile JSON-import endpoint or OpenAI API integration has been implemented. The current working product is the local Node API and desktop Chrome extension.
+Status: Android design proposal, December 1, 2026. No Android application, APK or mobile form adapter has been implemented. Desktop extension 0.2.0 now implements the generated ChatGPT brief, validated JSON import, review flow and file fallback described in [the import contract](chatgpt-import.md). Shared data-only JavaScript helpers are in `extension/lib/`; no OpenAI API integration is required.
 
 ## Intended experience
 
@@ -10,7 +10,7 @@ An owner uses an Android phone to photograph equipment, discuss it in the normal
 2. Enter known owner-supplied facts, defects, accessories and settings. Unknown values stay null.
 3. Tap **Copy ChatGPT brief**. Generate a complete handoff from the item, a stable photo-ID manifest, the output schema and disclosure rules. Include a draft ID and revision so replies cannot attach to the wrong item.
 4. Open normal ChatGPT, paste the brief, and attach selected photos when useful. The owner discusses questions and approves wording there. The app does not silently read chats, automate the ChatGPT account, or depend on cross-chat memory.
-5. Ask ChatGPT to return one JSON object, then copy it into **Import ChatGPT reply** in the companion.
+5. Ask ChatGPT to return one compact JSON object, then paste it into the companion or select its UTF-8 `.json` file. Aim below 16 KiB in both UTF-8 and UTF-16 for copying; app/keyboard limits may be lower. Keep photos out of JSON. Never rely on a universal Android clipboard maximum or omit defects to fit it.
 6. Validate schema, draft ID/revision, photo IDs, price/settings and unresolved tasks. Display any errors; reject executable content and unsupported fields. Do not execute code or arbitrary HTML from the reply.
 7. Review Japanese text, matching English, defects, ordered photo thumbnails, price and shipping/closing intentions. Missing facts or unresolved claims block filling. Save the reviewed local plan.
 8. Open Yahoo inside the companion's browser, sign in, inspect a field-by-field change plan, and explicitly fill the supported fields. Upload selected photos and verify their order. Save an unpublished draft after review; publication is always a separate owner action.
@@ -32,7 +32,7 @@ The WebView can run an app-controlled, explicitly invoked form-fill script. It c
 
 Use native controls for import/review/fill actions. Do not expose a broad `addJavascriptInterface` bridge to Yahoo or arbitrary websites. Treat imported JSON and web content as untrusted input; permit navigation only to inspected listing/authentication destinations and invoke only fixed application-owned scripts. Follow [Android's WebView guidance](https://developer.android.com/develop/ui/views/layout/webapps/webview).
 
-The app should work independently of a desktop: local item storage, local photos, no public server and no LAN bridge required. A phone's loopback address refers to the phone, not the existing desktop API. The current API's repository-path checks therefore need a mobile storage adapter; pasting mobile JSON into the desktop endpoint is not supported today. Keep photo bytes out of JSON and map stable IDs to already selected phone files.
+The app should work independently of a desktop: local item storage, local photos, no public server and no LAN bridge required. A phone's loopback address refers to the phone, not the existing desktop API. The desktop importer resolves revision-scoped photo IDs into repository paths; Android needs its own storage adapter resolving selected phone files. A phone's arbitrary paths/IDs are not accepted by the desktop importer. Keep photo bytes out of JSON and support file/content-URI transfer alongside paste.
 
 ## First feasibility milestone
 
@@ -56,8 +56,8 @@ Yahoo authentication and embedded-browser compatibility have not been tested on 
 - Yahoo normalizes saved HTML and may remove language attributes. Compare retained wording after reopening.
 - Yahoo warns that closing date/time are not saved in drafts. Require fresh selection and review before publication.
 
-## Future import contract
+## Shared import contract
 
 Use a versioned envelope containing `draft_id`, `draft_revision`, a listing plan and ordered `photo_ids`. A mobile adapter resolves those IDs into local files and maps the reviewed settings to the inspected page. AI-proposed photo order and facts remain subject to human review. Nulls and unresolved review tasks are first-class states, not permission to guess.
 
-Keep the envelope specification separate from Yahoo selectors and separate from the current desktop API schema. Add a JSON schema, rejection tests and a local form fixture before accepting mobile replies. Never let a copied JSON object authorize publication, change login credentials or request arbitrary browser actions.
+Keep the envelope separate from Yahoo selectors and the internal saved-plan schema. Desktop rejection tests and disposable form fixtures now cover the shared runtime validators. Reuse them on Android and add device tests for clipboard, file sharing and mobile storage. Never let a copied JSON object authorize publication, change login credentials or request arbitrary browser actions.

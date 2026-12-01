@@ -4,6 +4,7 @@ import { timingSafeEqual, randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { store } from './store.js';
+import { previewReply } from '../extension/lib/chatgpt.js';
 
 export function createServer({ root, token, port = 17389 }) {
   const records = store(root);
@@ -26,8 +27,9 @@ export function createServer({ root, token, port = 17389 }) {
       const parts = url.pathname.split('/').filter(Boolean).map(decodeURIComponent);
       async function body() {
         if (!req.headers['content-type']?.startsWith('application/json')) throw Object.assign(new Error('Expected JSON'), { status: 415 });
-        let data = ''; for await (const chunk of req) { data += chunk; if (Buffer.byteLength(data) > 256000) throw Object.assign(new Error('Request too large'), { status: 413 }); }
-        try { const parsed = JSON.parse(data); if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error(); return parsed; }
+        const chunks = []; let size = 0;
+        for await (const chunk of req) { size += chunk.length; if (size > 256000) throw Object.assign(new Error('Request too large'), { status: 413 }); chunks.push(chunk); }
+        try { const data = new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks)); const parsed = JSON.parse(data); if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error(); return parsed; }
         catch { throw Object.assign(new Error('Expected a JSON object'), { status: 400 }); }
       }
       if (parts.length === 2 && parts[0] === 'api' && parts[1] === 'listings') {
@@ -38,6 +40,13 @@ export function createServer({ root, token, port = 17389 }) {
         const id = parts[2];
         if (parts.length === 3 && req.method === 'GET') return reply(200, await records.get(id));
         if (parts.length === 4 && parts[3] === 'plan' && req.method === 'PUT') return reply(200, await records.save(id, await body()));
+        if (parts.length === 4 && parts[3] === 'import-preview' && req.method === 'POST') {
+          const input = await body();
+          if (Object.keys(input).length !== 1 || !Object.hasOwn(input, 'text')) return reply(400, { error: 'Expected only a text field containing the ChatGPT JSON reply' });
+          const preview = previewReply(await records.get(id), input.text);
+          for (const file of preview.plan.photos) await records.photo(id, file);
+          return reply(200, preview); // Validation and preview only: never writes or approves a record.
+        }
         if (parts.length === 4 && parts[3] === 'photo' && req.method === 'GET') {
           const record = await records.get(id);
           const file = url.searchParams.get('file');

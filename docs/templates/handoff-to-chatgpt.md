@@ -1,6 +1,6 @@
-# Listing conversation handoff template — proposed mobile workflow
+# Listing conversation handoff template
 
-This template describes a future mobile import format, not a payload accepted by the current desktop API. The companion will replace placeholders with facts from the selected item. Paste the generated brief into a normal ChatGPT conversation; attach photographs if desired.
+This envelope is implemented by desktop extension 0.2.0. Prefer **Prepare ChatGPT brief** in the extension: it supplies the real saved draft identity, revision, selected photo IDs and current plan. This document explains the contract; placeholders are not importable. A future Android app can reuse it with its own storage adapter. Paste or attach the generated brief in a normal ChatGPT conversation; attach photographs separately if desired.
 
 ---
 
@@ -25,7 +25,7 @@ Prepare a natural Japanese description and a matching English translation below 
 
 When I say **Return JSON**, return one JSON object in a single code block, without JavaScript, executable instructions or embedded HTML. Use null for unknown settings. A listing plan never authorizes publication.
 
-Proposed reply shape:
+Required reply shape:
 
 ```json
 {
@@ -52,3 +52,5 @@ Proposed reply shape:
 ```
 
 Use the actual supplied draft revision instead of the example `1`. Valid shipping payer values are `seller`, `buyer`, or null. Prices are positive whole JPY amounts or null. Dates/times are intended JST settings, not proof of platform persistence. The companion app will validate this reply and require my separate review before filling any form.
+
+Use only the photo IDs supplied by the generated brief; these refer to that saved revision's selected files. No extra fields, approval flags, file paths, URLs or image bytes. Keep the reply compact, aiming below 16 KiB in both UTF-8 and UTF-16; this is a conservative copy target, not an Android clipboard guarantee. For longer replies use a UTF-8 `.json` file (120 KiB import maximum). Preserve every material defect disclosure. See [import behavior and limits](../chatgpt-import.md).

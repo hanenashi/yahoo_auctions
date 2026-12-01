@@ -1,5 +1,7 @@
 :root { color-scheme: light; font: 14px/1.5 system-ui, sans-serif; color: #18332d; background: #f5f7f5; }
-body { width: 520px; margin: 0; padding: 20px; box-sizing: border-box; }
+/* Give Chrome's popup an intrinsic width before its viewport has been sized. */
+html { width: 520px; }
+body { width: 520px; max-width: 100vw; margin: 0; padding: 20px; box-sizing: border-box; }
 h1 { font-size: 23px; margin: 0 0 8px; } h2 { font-size: 18px; }
 label { display: block; margin: 12px 0; font-weight: 600; }
 input, select, textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 4px; padding: 8px; border: 1px solid #8ba49a; border-radius: 4px; background: white; color: #18332d; font: inherit; }
@@ -11,3 +13,4 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; padding:
 .check { display: flex; gap: 10px; } .check input { width: auto; }
 #status { border-top: 1px solid #b6c6bf; padding-top: 12px; } #status[data-error="true"] { color: #a12424; }
 #downloads a { display: block; padding: 4px; } #blockers { color: #7c4b10; }
+#briefDownloads a { display: block; padding: 5px 0; } #jsonSize, #briefSize { font-size: 12px; }

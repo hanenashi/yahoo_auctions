@@ -8,6 +8,7 @@ Base: `http://127.0.0.1:17389`. All data routes require `Authorization: Bearer <
 | POST | `/api/listings` | Create an empty local draft with `{ "id": "camera-kit" }` |
 | GET | `/api/listings/<id>` | Metadata, historical photo selection, current plan, revision, hash, blockers, reviewed flag, exact public payload |
 | PUT | `/api/listings/<id>/plan` | Save `{ "version": 0, "plan": { ... }, "reviewed": false }` as the next immutable revision |
+| POST | `/api/listings/<id>/import-preview` | Validate `{ "text": "<complete ChatGPT JSON reply>" }` against the saved draft; return changes, mapped plan and blockers without saving |
 | GET | `/api/listings/<id>/photo?file=<encoded-repository-path>` | Return a selected saved-plan photo, below 5,000,000 bytes |
 
 Response errors use `{ "error": "message" }`: 400 invalid input, 401 missing/wrong token, 403 origin/Host rejection, 404 missing resource, 409 existing ID/read-only reference/stale revision, 413 oversized request, 415 wrong content type. Revision saves publish a complete file atomically using exclusive hard-link creation; conflicting requests cannot overwrite one another. Temporary `.tmp` files from an interrupted write are ignored. This implementation expects a local filesystem supporting hard links, such as NTFS.
@@ -34,7 +35,7 @@ Response errors use `{ "error": "message" }`: 400 invalid input, 401 missing/wro
 }
 ```
 
-`api/model.js` defines and enforces the schema. All top-level fields are required and unknown top-level keys are rejected. Public text must be strings; title limit is 65 JavaScript UTF-16 code units, description limit 30,000 per language. A price is a positive safe integer in JPY or null. Condition must match one of the six Japanese options in the editor. Shipping payer is `seller`, `buyer` or null. Other shipping values are strings of up to 200 characters or null. Closing date is valid `YYYY-MM-DD` and time is `HH:mm`, interpreted as intended JST settings. These are reviewed manually against Yahoo's allowed dates and hour ranges.
+`extension/lib/plan.js` defines and enforces the shared schema; `api/model.js` re-exports it for Node clients. All top-level fields are required and unknown top-level keys are rejected. Public text must be strings; title limit is 65 JavaScript UTF-16 code units, description limit 30,000 per language. A price is a positive safe integer in JPY or null. Condition must match one of the six Japanese options in the editor. Shipping payer is `seller`, `buyer` or null. Other shipping values are strings of up to 200 characters or null. Closing date is valid `YYYY-MM-DD` and time is `HH:mm`, interpreted as intended JST settings. These are reviewed manually against Yahoo's allowed dates and hour ranges.
 
 Photo paths are unique, ordered, repository-relative JPG/JPEG/PNG paths under `assets/photos/<id>/`; traversal and resolved escapes from that listing photo directory are rejected. Files must exist and be below 5 MB to save a selected-photo plan. No resizing or original-file writes occur. Review tasks are nonempty strings.
 

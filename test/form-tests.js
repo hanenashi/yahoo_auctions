@@ -37,6 +37,15 @@ async function run() {
     title.addEventListener('change', listener);
     preview = await call('preview'); await rejects(() => call('fill', preview), 'did not retain');
     title.removeEventListener('change', listener); check(true, 'Post-fill verification catches site overrides');
+    const clearPreview = await operateForm({ action: 'preview-clear', fields: FIELDS, fixture: true });
+    check(title.value === 'Rejected by site' && clearPreview.rows.every(row => row.after === ''), 'Clear preview leaves current values intact');
+    title.value = 'Keep my manual edit';
+    await rejects(() => operateForm({ action: 'clear', fields: FIELDS, expected: clearPreview, fixture: true }), 'changed since preview');
+    check(title.value === 'Keep my manual edit', 'Stale clear cannot erase manual changes');
+    const freshClear = await operateForm({ action: 'preview-clear', fields: FIELDS, fixture: true });
+    const cleared = await operateForm({ action: 'clear', fields: FIELDS, expected: freshClear, fixture: true });
+    check(cleared.verified.every(row => row.matched) && title.value === '' && desc.value === '' && condition.value === '' && condition.selectedIndex === -1 && $('#auc_StartPrice_auction').value === '', 'All four fields clear, including condition without an empty option');
+    check(window.clicks === 0 && window.submissions === 0, 'Clearing never saves, publishes or submits');
     result.textContent = `${passes.join('\n')}\n${passes.length} checks passed`;
   } catch (e) { result.textContent = `${passes.join('\n')}\nFAIL ${e.message}`; }
 }

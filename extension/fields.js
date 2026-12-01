@@ -13,9 +13,10 @@ export async function operateForm({ action, fields, payload, expected, fixture =
   const url = new URL(location.href);
   const localFixture = fixture && url.origin === 'http://127.0.0.1:17390' && url.pathname === '/fixture.html';
   // Do not run on public auctions, auction-edit pages, confirmations, or arbitrary hosts.
-  if (!localFixture && !(url.protocol === 'https:' && url.hostname === 'auctions.yahoo.co.jp' && url.pathname === '/sell/jp/show/submit')) throw new Error('Open the new-listing form; this page is not supported');
+  if (!localFixture && !(url.origin === 'https://auctions.yahoo.co.jp' && ['/sell/jp/show/submit', '/jp/show/submit'].includes(url.pathname))) throw new Error('Open the new-listing form; this page is not supported');
   if (url.searchParams.has('aID') || url.searchParams.has('auctionID')) throw new Error('Existing auction targets are blocked');
-  if (!['preview', 'fill'].includes(action)) throw new Error('Unknown operation');
+  if (!['preview', 'fill', 'preview-clear', 'clear'].includes(action)) throw new Error('Unknown operation');
+  const clearing = action === 'preview-clear' || action === 'clear';
   const nodes = [];
   const rows = fields.map(field => {
     const matches = document.querySelectorAll(field.selector);
@@ -23,18 +24,18 @@ export async function operateForm({ action, fields, payload, expected, fixture =
     const node = matches[0];
     if (node.tagName !== field.tag || node.disabled || node.readOnly || !node.getClientRects().length) throw new Error(`Field unavailable: ${field.key}. Select HTML description mode if needed.`);
     if (node.tagName === 'INPUT' && !['text', 'number'].includes(node.type)) throw new Error(`Unexpected input type: ${field.key}`);
-    if (node.tagName === 'INPUT' && node.maxLength > 0 && String(payload[field.key]).length > node.maxLength) throw new Error(`Field too long: ${field.key}`);
-    let after = String(payload[field.key] ?? '');
-    if (!after) throw new Error(`Empty field: ${field.key}`);
-    if (field.label) {
+    if (!clearing && node.tagName === 'INPUT' && node.maxLength > 0 && String(payload[field.key]).length > node.maxLength) throw new Error(`Field too long: ${field.key}`);
+    let after = clearing ? '' : String(payload[field.key] ?? '');
+    if (!clearing && !after) throw new Error(`Empty field: ${field.key}`);
+    if (field.label && !clearing) {
       const options = [...node.options].filter(o => o.textContent.trim() === after && !o.disabled);
       if (options.length !== 1) throw new Error(`Condition option not recognized: ${after}`);
       after = options[0].value;
     }
     nodes.push(node);
-    return { key: field.key, before: node.value, after, display: String(payload[field.key]) };
+    return { key: field.key, before: node.value, after, display: clearing ? '(empty)' : String(payload[field.key]) };
   });
-  if (action === 'preview') return { url: location.href, rows };
+  if (action === 'preview' || action === 'preview-clear') return { url: location.href, rows };
   // Chrome's serialization may reorder object keys. Compare field values, not key insertion order.
   if (!expected || expected.url !== location.href || !Array.isArray(expected.rows) || expected.rows.length !== rows.length || rows.some((row, i) => ['key', 'before', 'after', 'display'].some(k => expected.rows[i]?.[k] !== row[k]))) throw new Error('Form changed since preview; preview again');
   // Preflight all fields before the first write. No clicks, submit calls, or key presses.
@@ -52,7 +53,7 @@ export async function operateForm({ action, fields, payload, expected, fixture =
     return { key: f.key, matched: matches.length === 1 && matches[0].value === rows[i].after };
   });
   if (verified.some(v => !v.matched)) throw new Error('Form did not retain all values; inspect partial changes and preview again');
-  return { verified, message: 'Four fields filled and verified. Upload photos, check all remaining settings, and save the draft manually. Publication requires separate owner approval.' };
+  return { verified, message: clearing ? 'Four Yahoo fields cleared and verified. Photos and other settings were not changed. Nothing saved or submitted.' : 'Four fields filled and verified. Upload photos, check all remaining settings, and save the draft manually. Publication requires separate owner approval.' };
   } catch (error) {
     // Chrome does not consistently propagate exceptions in InjectionResult. Return a structured error.
     if (captureErrors) return { error: error.message };

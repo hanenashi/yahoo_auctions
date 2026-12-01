@@ -37,9 +37,27 @@ Version 1 does not automate photo upload, category/catalog selection, shipping/c
 
 The existing Sigma record remains a read-only historical reference because it was published by the owner. Its local active status reflects the verification recorded on December 1, 2026, and does not imply ongoing monitoring. Legacy draft snapshots and review flags remain historical evidence. The helper never imports internal Markdown notes into public text or treats prior publication as approval for another auction.
 
+## ChatGPT brief and JSON import
+
+For a fresh test, **Clear extension editor** empties the unsaved editor, imported JSON and approval. Saved revisions and photo files remain intact; **Reload selected record** restores the saved plan. You may paste/import a reply for the same saved revision immediately after clearing; further manual editor changes require saving first. Saving the blank plan creates a new revision, so old replies then become stale.
+
+Under **Clear Yahoo fields for a fresh test**, click **Preview clearing Yahoo fields**, review the values, then **Clear the four previewed Yahoo fields**. This empties title, HTML description, condition and opening price only. It rechecks the active tab and unchanged form values and verifies the result. Photos, other settings and local records remain intact; no draft save or submission occurs. Select HTML description mode first. Clear and fill previews cannot be used interchangeably.
+
+Version 0.2.0 adds a manual exchange with normal ChatGPT. Restart the local API and reload the unpacked extension after updating.
+
+1. Save the selected draft with known facts and selected photo paths. It can remain incomplete and unreviewed.
+2. Expand **ChatGPT brief & JSON import**, then **Prepare ChatGPT brief**. Review it, copy it into ChatGPT or download the handoff `.md` to attach. Add missing item facts in the conversation; attach photographs separately.
+3. Discuss the listing and ask **Return JSON**. Paste the complete reply (raw JSON or one JSON code block), or choose its UTF-8 `.json` file.
+4. Click **Validate & preview JSON** and inspect every change. **Load preview into editor** clears human approval and leaves the changes unsaved.
+5. Review both languages, defects, photo order and settings. Resolve review tasks, check the review box and save before using the existing preview/fill controls.
+
+Replies must match the saved draft ID/revision; generate a fresh brief after saving another revision. Photo IDs map only to that revision's selected files. Review briefs before sharing: owner-entered text may itself contain private information.
+
+The suggested clipboard target is **16 KiB in both UTF-8 and UTF-16**, with live size counters. This is a conservative application budget, not a guaranteed Android clipboard limit; keyboards and apps may have lower limits. Longer briefs have `.md` downloads and replies can use `.json` files up to **120 KiB**. Photo bytes stay outside JSON. See [the import contract](docs/chatgpt-import.md). The Android app is still a proposal.
+
 ## Files and API
 
-- `api/`: Node HTTP server, plan validation, file storage and public payload rendering.
+- `api/`: Node HTTP server and file storage. Shared plan validation/rendering and ChatGPT exchange helpers live in `extension/lib/`.
 - `extension/`: unpacked Manifest V3 Chrome helper. Field mapping is isolated in `fields.js`.
 - `listings/<id>/metadata.json`: inventory facts and historical metadata, preserved when plans change.
 - `listings/<id>/assistant-revisions/00000001.json`: complete immutable local plan revisions, timestamps, review state, and exact public payloads. These are local planning events, never proof of Yahoo saving/publication.
@@ -57,7 +75,7 @@ npm test
 npm run test:fixture
 ```
 
-The first command runs the API/model tests. The second starts an editor fixture at `http://127.0.0.1:17390/popup.html` and form checks at `http://127.0.0.1:17390/fixture.html`. Click **Run form safety checks**. The editor fixture uses a Chrome API stand-in and disposable records; it does not prove unpacked-extension installation or Chrome injection. Ctrl+C stops both fixture servers and cleans up their temporary records.
+The first command runs sixteen API/model/import tests, including clipboard byte budgets, JSON rejection and lossless Japanese HTTP input. The second starts an editor fixture at `http://127.0.0.1:17390/popup.html` and form checks at `http://127.0.0.1:17390/fixture.html`. Click **Run form safety checks**. Select `test-camera` to try ChatGPT import; `/reply.json` provides a reply for the fixture's current saved revision. The editor fixture uses a Chrome API stand-in and disposable records; it does not prove unpacked-extension installation or Chrome injection. Ctrl+C stops both fixture servers and cleans up their temporary records.
 
 QA performed on December 1, 2026: seven API/model tests and eleven local browser form checks passed. Actual owner-loaded Chrome extension pairing, preview, fill and four-field verification passed on Yahoo. Ten approved numbered photo copies were uploaded through browser controls and visually verified; the separate test draft was saved and reopened with bilingual text, photos, category/product/brand, condition, price and shipping intact. No auction was published. The existing Sigma auction and original record remain untouched.
 

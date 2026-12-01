@@ -8,10 +8,12 @@
 - Complete immutable plan revisions with exact public payload snapshots and review state.
 - Explicit form preview, four-field fill and post-fill verification; no publication capability.
 - Numbered photo downloads, size/path checks, API tests and a disposable local browser fixture.
+- Generated ChatGPT brief, compact versioned JSON replies, draft/revision/photo-ID validation, change preview and fresh human review. UTF-8/UTF-16 clipboard size guidance and `.md`/`.json` file alternatives.
+- Clear the unsaved extension editor and retry JSON import; reload restores the saved plan. Separately preview and clear Yahoo's four supported fields with stale-form protection.
 
 ## Next increments
 
-The [Android companion plan](android-workflow.md) and [ChatGPT handoff template](templates/handoff-to-chatgpt.md) describe a proposed phone-only workflow. First prove Yahoo authentication, form filling, photo upload and unpublished draft save/reopen on the target Android device; then build copy/paste JSON import and review. No Android application is implemented yet.
+The [Android companion plan](android-workflow.md) describes a proposed phone-only workflow. The [ChatGPT import contract](chatgpt-import.md) is implemented on desktop. First prove Yahoo authentication, form filling, photo upload and unpublished draft save/reopen on the target Android device; then adapt the shared JSON validation/review flow to native storage and file sharing. No Android application is implemented yet.
 
 1. Actual owner-loaded extension pairing, preview and fill have passed on a separate Sigma test draft. Continue checking Yahoo selectors afresh before using them for upcoming equipment.
 2. Add visual photo thumbnails, reordering and separate upload-copy preparation; verify order after upload.

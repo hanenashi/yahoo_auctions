@@ -6,6 +6,20 @@
 <label>Listing <select id="listing"><option value="">Connect to load records</option></select></label><button id="reload">Reload selected record</button>
 <details><summary>Create a listing</summary><label>New ID <input id="newId" placeholder="pentax-camera-kit" pattern="[a-z0-9-]+"></label><button id="create">Create local record</button></details>
 <p id="recordInfo"></p>
+<details id="chatgpt"><summary>ChatGPT brief &amp; JSON import</summary>
+<fieldset id="exchange" disabled><legend>Copy, discuss, import, review</legend>
+<p>Save your facts and photo paths first. Generate a brief for normal ChatGPT, discuss the item, then paste its JSON reply or choose a file. Imported content is unverified until you review it.</p>
+<button id="makeBrief">Prepare ChatGPT brief</button>
+<label>Generated brief<textarea id="brief" rows="4" readonly></textarea></label>
+<p id="briefSize"></p><button id="copyBrief" disabled>Copy brief</button>
+<div id="briefDownloads"></div>
+<label>ChatGPT JSON reply<textarea id="jsonInput" rows="6" spellcheck="false" placeholder="Paste the whole JSON object or its single JSON code block"></textarea></label>
+<label>Or choose a UTF-8 JSON file<input id="jsonFile" type="file" accept=".json,application/json"></label>
+<p id="jsonSize"></p><p>Suggested clipboard budget: 16 KiB; keyboard/app limits may be lower. Longer replies can use a file. Import limit: 120 KiB. Photos stay local and are referenced by IDs.</p>
+<button id="validateImport">Validate &amp; preview JSON</button><pre id="importPreview"></pre>
+<button id="applyImport" disabled>Load preview into editor</button>
+<p>Loading does not save, approve or fill anything. Review the editor, mark it reviewed and save a local revision before using the Yahoo fill controls.</p>
+</fieldset></details>
 <details id="reference" hidden><summary>Reference metadata and history</summary><pre id="metadata"></pre></details>
 <fieldset id="editor" disabled><legend>Public listing plan</legend>
 <label>Japanese title (65 characters maximum)<input id="title" maxlength="65"></label>
@@ -21,12 +35,19 @@
 <label>Unresolved claims / review tasks (one per line)<textarea id="reviews" rows="3"></textarea></label>
 <p>Check defects, owner-reported claims, both translations, accessories, all photos, price, shipping and closing settings.</p>
 <label class="check"><input id="reviewed" type="checkbox"> I reviewed this complete local plan for form filling.</label>
-<button id="save">Save local revision</button></fieldset>
+<button id="save">Save local revision</button>
+<button id="clearEditor">Clear extension editor</button>
+<p>Clears this editor and imported JSON without saving. Reload selected record restores the saved plan. Photos on disk and revision history are kept.</p></fieldset>
 <h2>Review and fill</h2><div id="blockers"></div>
 <p>Version 1 fills title, HTML description, condition and opening price. Set category, catalog, shipping and closing settings on Yahoo manually. Save the Yahoo draft manually after review.</p>
 <button id="photosDownload" disabled>Download numbered upload photos</button><div id="downloads"></div>
 <button id="preview" disabled>Preview changes on current tab</button><pre id="changes"></pre>
 <button id="fill" disabled>Fill the four previewed fields</button>
+<details><summary>Clear Yahoo fields for a fresh test</summary>
+<p>Preview, then clear only title, HTML description, condition and opening price on the open new-listing form. Photos and other settings stay as they are. Nothing is saved or submitted.</p>
+<button id="previewClear" disabled>Preview clearing Yahoo fields</button>
+<button id="clearForm" disabled>Clear the four previewed Yahoo fields</button>
+</details>
 <p id="status" role="status" aria-live="polite">Start the local API with npm start.</p>
 <script type="module" src="popup.js"></script>
 </body></html>
